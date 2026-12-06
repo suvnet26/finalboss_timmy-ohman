@@ -4,6 +4,24 @@ Aka: _Finalboss - Timmy Öhman_ / _Slutprojekt OOP 1 + DB_.
 
 ![Hamstra Ad](Media/hamstra_ad.svg)
 
+## How to connect
+
+Create a `.env` file at the repo root and fill it with the following required parameters:
+
+```env
+Server = AAA
+Port = BBB
+User = CCC
+Password = DDD
+Database = EEE
+```
+
+Note that this is originally a school project, and that no server will be provided for testing.  
+Though a full set of queries to create your own server with test data exists under the `SQL` directory.
+
+TODO: Create SQL directory with queries to get the MariaDB server up and running.  
+Stretch goal: Add a separate project, or launch argument that nukes the DB and creates a new one automatically.
+
 ## Notes to self
 
 UI / Test -> Service -> Repository  
