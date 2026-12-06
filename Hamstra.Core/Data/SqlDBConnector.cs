@@ -9,7 +9,7 @@ using MySqlConnector;
 
 namespace Hamstra.Core.Data;
 
-public class MariaDBConnector(string server, string port, string user, string password, string database)
+public class SqlDBConnector(string server, string port, string user, string password, string database)
 {
 	readonly string _connectionString =
 	$"""
@@ -21,7 +21,7 @@ public class MariaDBConnector(string server, string port, string user, string pa
 	""";
 
 	/// <summary>
-	/// Opens a temporary connection to the MariaDB server.
+	/// Opens a temporary connection to the database.
 	/// </summary>
 	/// <remarks>
 	/// Do not keep the connection alive. Wrap it in a <c>using</c> statement.
