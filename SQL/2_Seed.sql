@@ -13,7 +13,7 @@ INSERT INTO User (Id, Username, Password, FirstName, LastName, Address, SSN, Cre
 (7,  'viktor_a',     '$2b$12$F6G7H8I9J0K1L2M3N4O5PuQ6R7S8T9U0V1W2X3Y4Z5A6B7C8D9E0F', 'Viktor',  'Andersson',  'Hamngatan 9, 252 24 Helsingborg', '198412036789', '2025-08-19 16:00:00', '2026-11-10 09:50:00', NULL),
 (8,  'marcus_flaky', '$2b$12$G7H8I9J0K1L2M3N4O5P6QuR7S8T9U0V1W2X3Y4Z5A6B7C8D9E0F1G', 'Marcus',  'Falk',       'Industrivagen 3, 602 23 Norrkoping','199303159876','2025-09-05 20:00:00', '2026-11-22 11:00:00', NULL),
 (9,  'astrid_k',     '$2b$12$H8I9J0K1L2M3N4O5P6Q7RuS8T9U0V1W2X3Y4Z5A6B7C8D9E0F1G2H', 'Astrid',  'Karlsson',   'Torggatan 17, 903 26 Umea',       '198908275432', '2025-10-12 10:30:00', '2026-08-01 15:00:00', NULL),
-(10, 'old_account',  '$2b$12$I9J0K1L2M3N4O5P6Q7R8SuT9U0V1W2X3Y4Z5A6B7C8D9E0F1G2H3I', 'Deleted', 'User',       'N/A',                             NULL,           '2025-01-05 08:00:00', '2026-06-15 12:00:00', '2026-06-15 12:00:00');
+(10, NULL,  '$2b$12$I9J0K1L2M3N4O5P6Q7R8SuT9U0V1W2X3Y4Z5A6B7C8D9E0F1G2H3I', 'REMOVED', 'USER',       '',                             NULL,           '2025-01-05 08:00:00', '2026-06-15 12:00:00', '2026-06-15 12:00:00');
 
 -- Barred Users (User 8 is actively barred; User 9 served a temporary ban)
 INSERT INTO BarredUser (Id, UserId, Reason, CreatedAt, RemovedAt) VALUES
