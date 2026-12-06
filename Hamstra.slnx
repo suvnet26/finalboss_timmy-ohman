@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Hamstra.Core/Hamstra.Core.csproj" />
+  <Project Path="Hamstra.Terminal/Hamstra.Terminal.csproj" />
+  <Project Path="Hamstra.Tests/Hamstra.Tests.csproj" />
+</Solution>
