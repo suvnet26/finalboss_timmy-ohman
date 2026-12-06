@@ -7,6 +7,8 @@ using MySqlConnector;
 		The connector shouldn't know how to get the password, that's the applications job.
 */
 
+namespace Hamstra.Core.Data;
+
 public class MariaDBConnector(string server, string port, string user, string password, string database)
 {
 	readonly string _connectionString =
