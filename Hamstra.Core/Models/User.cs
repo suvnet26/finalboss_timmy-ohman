@@ -10,9 +10,9 @@ public class User : IAuditable, IRemoveable
 	public string Address { get; set; } = string.Empty;
 	public string? SSN { get; set; } = null;
 
-	public DateTime CreatedAt { get; set; }
-	public DateTime UpdatedAt { get; set; }
-	public DateTime? RemovedAt { get; set; }
+	public DateTime CreatedAt { get; set; } = DateTime.Now;
+	public DateTime UpdatedAt { get; set; } = DateTime.Now;
+	public DateTime? RemovedAt { get; set; } = null;
 
 	/// <summary>Returns the user as a soft-deleted row. Meaning GDPR fields are cleared.</summary>
 	/// <remarks>Does not mutate the original object.</remarks>
@@ -23,6 +23,7 @@ public class User : IAuditable, IRemoveable
 		FirstName = "REMOVED",
 		LastName = "USER",
 		CreatedAt = CreatedAt,
+		UpdatedAt = DateTime.Now,
 		RemovedAt = DateTime.Now
 	};
 }
