@@ -22,9 +22,6 @@ Database = EEE
 Note that this is originally a school project, and that no server will be provided for testing.  
 Though a full set of queries to create your own server with test data exists under the `SQL` directory.
 
-TODO: Create SQL directory with queries to get the MariaDB server up and running.  
-Stretch goal: Add a separate project, or launch argument that nukes the DB and creates a new one automatically.
-
 ## Notes to self
 
 UI / Test -> Service -> Repository  
