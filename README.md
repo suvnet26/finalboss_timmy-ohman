@@ -28,6 +28,20 @@ UI / Test -> Service -> Repository
 The Service handles the business logic, like "PlaceBid" and uses DI for the Repo, which is just a state.  
 Using a separate DB for testing is called integration testing - which is another dicipline entirely.
 
+We must split connection from business. The core needs credidentials to the mariadb server, but shouldn't KNOW about the server...?  
+Spitball solution: Make a DB object that is created by the running application (terminal / tests) this object can create connections on the fly, but isn't itself a connection.  
+All repositories then DI this object on creation and call something like `_db.GetConnection()`, eg:
+
+```csharp
+using var db = _database.GetConnection();
+int userCount = db.ExecuteScalar<int>("SELECT COUNT(*) FROM User;");
+// . . .
+```
+
+A singleton or pure static class would be a lot simpler here, but this would allow us to replace the entire database with a test database.  
+It also decouples the Core from the actual connections, since the core just knows that it can connect to something, rather than keeping an explicit connection.  
+TL;DR: The DB representation inside Core becomes more of a router.
+
 ## Core mechanics and interfaces
 
 Note, this may change during development. This is a prediction, not a set rule at this time.
