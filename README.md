@@ -1,6 +1,9 @@
-# Hamstra trading
-
-Aka: _Finalboss - Timmy Öhman_ / _Slutprojekt OOP 1 + DB_.
+<div align="center">
+	<img src="./Media/hamstra.png" alt="" />
+	<h1>Hamstra</h1>
+	<p>The furriest place to buy, sell and browse merchandise!</p>
+	<i>Aka: "Finalboss - Timmy Öhman" / Slutprojekt OOP 1 + DB.</i>
+</div>
 
 ![Hamstra Ad](Media/hamstra_ad.svg)
 
