@@ -44,7 +44,8 @@ public class SqlUserRepository(SqlDBConnector _database) : IUserRepository
 		try
 		{
 
-			int id = db.ExecuteScalar<int>($""" 
+			int id = db.ExecuteScalar<int>(
+			""" 
 			INSERT INTO User (Username, PasswordHash, FirstName, LastName, Address, Email, SSN, CreatedAt, UpdatedAt, RemovedAt)
 			VALUES (@Username, @PasswordHash, @FirstName, @LastName, @Address, @Email, @SSN, @CreatedAt, @UpdatedAt, @RemovedAt)
 			RETURNING Id;
