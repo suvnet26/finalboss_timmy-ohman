@@ -73,7 +73,7 @@ Enter -> Register -> Fill form -> Done.
 
 Enter -> Login -> Auctions -> Create auction -> Fill form -> Done.
 
-> I want to see all auctions.
+> I want to see all auctions. ✅
 
 Enter -> Auctions -> Done.
 
