@@ -19,19 +19,19 @@ public class SqlUserRepository(SqlDBConnector _database) : IUserRepository
 	public User? GetById(int id)
 	{
 		using var db = _database.CreateConnection();
-		return db.QuerySingleOrDefault<User>("SELECT * FROM User WHERE Id = '@id';", new { id });
+		return db.QuerySingleOrDefault<User>("SELECT * FROM User WHERE Id = @id;", new { id });
 	}
 
 	public User? GetByEmail(string email)
 	{
 		using var db = _database.CreateConnection();
-		return db.QuerySingleOrDefault<User>("SELECT * FROM User WHERE Email = '@email';", new { email });
+		return db.QuerySingleOrDefault<User>("SELECT * FROM User WHERE Email = @email;", new { email });
 	}
 
 	public User? GetByUsername(string username)
 	{
 		using var db = _database.CreateConnection();
-		return db.QuerySingleOrDefault<User>("SELECT * FROM User WHERE Username = '@username';", new { username });
+		return db.QuerySingleOrDefault<User>("SELECT * FROM User WHERE Username = @username;", new { username });
 	}
 
 	public Response RegisterUser(User user)
