@@ -7,6 +7,7 @@ namespace Hamstra.Core.Data;
 
 public class SqlUserRepository(SqlDBConnector _database) : IUserRepository
 {
+
 	public User[] GetAll()
 	{
 		using var db = _database.CreateConnection();
@@ -15,17 +16,20 @@ public class SqlUserRepository(SqlDBConnector _database) : IUserRepository
 
 	public User? GetById(int id)
 	{
-		throw new NotImplementedException();
+		using var db = _database.CreateConnection();
+		return db.QuerySingleOrDefault<User>("SELECT * FROM User WHERE Id = '@id';", new { id });
 	}
 
 	public User? GetByEmail(string email)
 	{
-		throw new NotImplementedException();
+		using var db = _database.CreateConnection();
+		return db.QuerySingleOrDefault<User>("SELECT * FROM User WHERE Email = '@email';", new { email });
 	}
 
 	public User? GetByUsername(string username)
 	{
-		throw new NotImplementedException();
+		using var db = _database.CreateConnection();
+		return db.QuerySingleOrDefault<User>("SELECT * FROM User WHERE Username = '@username';", new { username });
 	}
 
 	public Response RegisterUser(User user)
@@ -34,12 +38,8 @@ public class SqlUserRepository(SqlDBConnector _database) : IUserRepository
 	}
 
 	public bool UsernameAvailable(string username)
-	{
-		throw new NotImplementedException();
-	}
+		=> GetByUsername(username) is null;
 
 	public bool EmailAvailable(string email)
-	{
-		throw new NotImplementedException();
-	}
+		=> GetByEmail(email) is null;
 }
