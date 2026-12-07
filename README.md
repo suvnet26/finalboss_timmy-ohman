@@ -86,13 +86,13 @@ Enter -> Auctions -> Select Auction -> Place bid -> Login -> Fill form -> Done.
 
 Enter -> Login -> My account -> Settings -> Change password -> Fill form -> Done.
 
-> I want to see all items I've sold
+> I want to see all items I've sold ✅
 
 Enter -> Login -> My account -> Auction history -> Created auctions -> Done.
 
-> I want to see all items I've bought
+> I want to see all items I've bidded on ✅
 
-Enter -> Login -> My account -> Auction history -> Won auctions -> Done.
+Enter -> Login -> My account -> Auction history -> Participated auctions -> Done.
 
 ## User statistics (Gamified spending)
 
@@ -114,9 +114,9 @@ Enter -> Login -> My account -> Auction history -> Won auctions -> Done.
 - Unique email / username ✅
 - A user can get barred
 -   - Barred users have a reason
-- Auction history
--   - Won auctions
--   - Created auctions
+- Auction history ✅
+-   - Participated auctions ✅
+-   - Created auctions ✅
 
 ### Auctions
 
