@@ -10,6 +10,7 @@ public interface IUserService
 	User? GetByEmail(string email, bool includeRemoved = false);
 
 	public Response<User?> RegisterUser(RegisterUserRequest request);
+	public Response<User?> Login(string usernameOrEmail, string password);
 
 	public bool UsernameAvailable(string username);
 	public bool EmailAvailable(string email);

@@ -57,6 +57,35 @@ public class UserService(IUserRepository userRepo) : IUserService
 		return new(response.Status, null, response.Message);
 	}
 
+	public Response<User?> Login(string usernameOrEmail, string password)
+	{
+		usernameOrEmail = usernameOrEmail.Trim();
+		password = password.Trim();
+
+		if (string.IsNullOrWhiteSpace(usernameOrEmail) || string.IsNullOrWhiteSpace(password))
+			return new(ResponseStatus.Failed, null, "You must enter both your username and password.");
+
+		var user = usernameOrEmail.Contains('@') ?
+		_userRepo.GetByEmail(usernameOrEmail) :
+		_userRepo.GetByUsername(usernameOrEmail);
+
+		const string USERNAME_OR_PASSWORD_MSG = "Wrong username or password.";
+
+		if (user is null)
+			return new(ResponseStatus.Failed, null, USERNAME_OR_PASSWORD_MSG);
+
+		// If this happens, we have managed to identify a removed account.
+		// Idk how this would work with GDPR, so I am keeping it as a separate check in case we want to sanitize the user. 
+		// This could also be a grace-period where the user can login to re-activate the account?
+		if (user.IsRemoved())
+			return new(ResponseStatus.Failed, null, USERNAME_OR_PASSWORD_MSG);
+
+		if (!Crypt.Verify(password, user.PasswordHash))
+			return new(ResponseStatus.Failed, null, USERNAME_OR_PASSWORD_MSG);
+
+		return new(ResponseStatus.Success, user);
+	}
+
 	public User[] GetAll(bool includeRemoved = false)
 		=> [.. _userRepo.GetAll().Where(u => IsVisible(u, includeRemoved))];
 
