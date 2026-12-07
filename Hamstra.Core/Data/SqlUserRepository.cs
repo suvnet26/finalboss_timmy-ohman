@@ -86,7 +86,7 @@ public class SqlUserRepository(SqlDBConnector _database) : IUserRepository
 
 		try
 		{
-			int rows = db.ExecuteScalar<int>("""
+			int rows = db.Execute("""
 			UPDATE User
 			SET PasswordHash = @newPasswordHash
 			WHERE Id = @id;
