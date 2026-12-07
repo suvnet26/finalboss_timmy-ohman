@@ -79,4 +79,27 @@ public class SqlUserRepository(SqlDBConnector _database) : IUserRepository
 			return new(ResponseStatus.Error, -1, e.Message);
 		}
 	}
+
+	public Response ChangePassword(int id, string newPasswordHash)
+	{
+		using var db = _database.CreateConnection();
+
+		try
+		{
+			int rows = db.ExecuteScalar<int>("""
+			UPDATE User
+			SET PasswordHash = @newPasswordHash
+			WHERE Id = @id;
+			""", new { id, newPasswordHash });
+
+			if (rows > 0)
+				return new(ResponseStatus.Success);
+
+			return new(ResponseStatus.Failed, "Failed to update the database.");
+		}
+		catch (Exception e)
+		{
+			return new(ResponseStatus.Error, e.Message);
+		}
+	}
 }
