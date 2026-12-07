@@ -1,3 +1,5 @@
+using Hamstra.Core.Contracts;
+
 namespace Hamstra.Core.Models;
 
 public class User : IAuditable, IRemoveable

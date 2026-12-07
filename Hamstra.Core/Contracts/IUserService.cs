@@ -1,6 +1,8 @@
 using Hamstra.Core.Models;
 using Hamstra.Core.Results;
 
+namespace Hamstra.Core.Contracts;
+
 public interface IUserService
 {
 

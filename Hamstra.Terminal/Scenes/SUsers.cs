@@ -1,3 +1,4 @@
+using Hamstra.Core.Contracts;
 using Hamstra.Core.Models;
 using Hamstra.Terminal.Shared;
 using RiverScenes;

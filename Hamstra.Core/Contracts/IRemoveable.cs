@@ -1,4 +1,4 @@
-namespace Hamstra.Core.Models;
+namespace Hamstra.Core.Contracts;
 
 public interface IRemoveable
 {

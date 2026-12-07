@@ -1,3 +1,5 @@
+using Hamstra.Core.Contracts;
+
 namespace Hamstra.Terminal.Scenes;
 
 static class SceneRepository
