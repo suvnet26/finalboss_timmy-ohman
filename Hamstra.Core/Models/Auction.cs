@@ -22,4 +22,14 @@ public class Auction : IAuditable
 	// References
 	public string? Category { get; set; } = null;
 	public LightUser? Seller { get; set; } = null;
+	public List<BidEntry> Bids { get; set; } = [];
+
+	// API
+
+	public bool HasBids => Bids.Count > 0;
+
+	// Can be used to display a special leader box next to the actual bids or whatnor.
+	public BidEntry? HighestBid
+		=> HasBids ? Bids.FirstOrDefault(b => b.Amount == Bids.Max(bAgg => bAgg.Amount)) : null;
+
 }
