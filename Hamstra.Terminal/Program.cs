@@ -1,5 +1,6 @@
 ﻿using DotNetEnv;
 using Hamstra.Core.Data;
+using Hamstra.Core.Services;
 using RiverScenes;
 
 namespace Hamstra.Terminal;
@@ -19,7 +20,8 @@ class Program
 		);
 
 		SqlUserRepository userRepository = new(connector);
-		SceneRepository.Initialize(userRepository);
+		UserService userService = new(userRepository);
+		SceneRepository.Initialize(userService);
 
 		Console.Clear();
 		SceneManager sm = new();

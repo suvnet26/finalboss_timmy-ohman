@@ -6,7 +6,16 @@ using MySqlConnector;
 
 namespace Hamstra.Core.Data;
 
-internal class SqlUserRepository(SqlDBConnector _database) : IUserRepository
+// It's dumb and unsafe to leave a backdoor system open like this. 
+// A tired or inexperienced porogrammer could easily use this by accident.
+// The propper way would probably be to use some kind of factory class that holds
+// all dependencies or something. I won't even speculate because it's out of scope.
+// I know this is bad.
+
+/// <remarks>
+/// This class is not for external consumption! Use <c>USerService</c> instead!
+/// </remarks>
+public class SqlUserRepository(SqlDBConnector _database) : IUserRepository
 {
 
 	public User[] GetAll()

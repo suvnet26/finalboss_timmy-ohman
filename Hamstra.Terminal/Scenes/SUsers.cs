@@ -1,4 +1,3 @@
-using Hamstra.Core.Contracts;
 using Hamstra.Core.Models;
 using RiverScenes;
 
@@ -6,11 +5,11 @@ namespace Hamstra.Terminal;
 
 class SUsers : IScene
 {
-	readonly IUserRepository _users;
+	readonly IUserService _users;
 	readonly Menu _menu;
 	SceneTransition? _deferredTransition;
 
-	public SUsers(IUserRepository users)
+	public SUsers(IUserService users)
 	{
 		_users = users;
 		_menu = new([
@@ -61,7 +60,7 @@ class SUsers : IScene
 
 		var activeUsers = _users
 			.GetAll()
-			.Where(u => !(u as IRemoveable).IsRemoved)
+			.Where(u => !u.IsRemoved())
 			.ToArray();
 
 		PrintUsers(activeUsers);
@@ -81,7 +80,7 @@ class SUsers : IScene
 
 		var matches = _users
 			.GetAll()
-			.Where(u => !(u as IRemoveable).IsRemoved)
+			.Where(u => !u.IsRemoved())
 			.Where(u =>
 				(u.Username?.Contains(query, StringComparison.OrdinalIgnoreCase) ?? false) ||
 				u.FullName.Contains(query, StringComparison.OrdinalIgnoreCase) ||

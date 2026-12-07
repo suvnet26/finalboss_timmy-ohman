@@ -10,12 +10,12 @@ static class SceneRepository
 	public static SAdmin Admin { get; private set; } = null!;
 	public static SUsers Users { get; private set; } = null!;
 
-	public static void Initialize(IUserRepository userRepository)
+	public static void Initialize(IUserService userService)
 	{
 		Main = new SMain();
 		Login = new SLogin();
-		Register = new SRegister(userRepository);
+		Register = new SRegister(userService);
 		Admin = new SAdmin();
-		Users = new SUsers(userRepository);
+		Users = new SUsers(userService);
 	}
 }

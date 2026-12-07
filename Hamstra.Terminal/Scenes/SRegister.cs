@@ -1,11 +1,10 @@
-using Hamstra.Core.Contracts;
 using Hamstra.Core.Models;
 using Hamstra.Core.Results;
 using RiverScenes;
 
 namespace Hamstra.Terminal;
 
-class SRegister(IUserRepository _users) : IScene
+class SRegister(IUserService _users) : IScene
 {
 	public void Enter()
 	{
@@ -95,18 +94,16 @@ class SRegister(IUserRepository _users) : IScene
 
 		DateTime now = DateTime.Now;
 
-		var response = _users.RegisterUser(new User
-		{
-			Username = username,
-			PasswordHash = password, // TODO: Hash in service layer
-			FirstName = firstName,
-			LastName = lastName,
-			Address = address,
-			Email = email,
-			SSN = ssn,
-			CreatedAt = now,
-			UpdatedAt = now
-		});
+		var response = _users.RegisterUser(new RegisterUserRequest
+		(
+			username,
+			password,
+			firstName,
+			lastName,
+			address,
+			email,
+			ssn
+		));
 
 		Console.WriteLine();
 		if (response.Status == ResponseStatus.Success)
