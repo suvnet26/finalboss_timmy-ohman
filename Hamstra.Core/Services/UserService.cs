@@ -5,10 +5,9 @@ using Crypt = BCrypt.Net.BCrypt;
 
 namespace Hamstra.Core.Services;
 
-public class UserService(IUserRepository userRepo, string pepper) : IUserService
+public class UserService(IUserRepository userRepo) : IUserService
 {
 	readonly IUserRepository _userRepo = userRepo;
-	readonly string _pepper = pepper;
 
 	public bool UsernameAvailable(string username)
 		=> _userRepo.GetByUsername(username) is null;
