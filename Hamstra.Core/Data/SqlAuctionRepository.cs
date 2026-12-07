@@ -1,0 +1,92 @@
+using Dapper;
+using Hamstra.Core.Contracts;
+using Hamstra.Core.Models;
+using Hamstra.Core.Results;
+
+namespace Hamstra.Core.Data;
+
+// It's dumb and unsafe to leave a backdoor system open like this. 
+// A tired or inexperienced porogrammer could easily use this by accident.
+// The propper way would probably be to use some kind of factory class that holds
+// all dependencies or something. I won't even speculate because it's out of scope.
+// I know this is bad.
+
+/// <remarks>
+/// This class is not for external consumption! Use <c>AuctionService</c> instead!
+/// </remarks>
+public class SqlAuctionRepository(SqlDBConnector _database) : IAuctionRepository
+{
+
+	// Taking a lot of inspo from: 
+	// https://github.com/VonRiddarn/Utemorgon/blob/main/UtemorgonPOS.Core/src/Data/Data.Orders.cs
+	public LightAuction[] GetAll()
+	{
+		using var db = _database.CreateConnection();
+
+		const string query = """
+            SELECT a.*, su.*, c.*, b.*, bu.*
+            FROM Auction a
+            JOIN User su ON su.Id = a.SellerId
+            JOIN Category c ON c.Id = a.CategoryId
+            LEFT JOIN Bid b ON b.AuctionId = a.Id
+            LEFT JOIN User bu ON bu.Id = b.UserId
+            ORDER BY a.EndDate ASC;
+        """;
+
+		Dictionary<int, Auction> auctionDict = [];
+		HashSet<int> seenBids = [];
+
+		db.Query<Auction, LightUser, Category, BidEntry, LightUser, Auction>(
+					query,
+					(auction, seller, category, bid, bidder) =>
+					{
+						if (!auctionDict.TryGetValue(auction.Id, out var currentAuction))
+						{
+							currentAuction = auction;
+							currentAuction.SellerId = seller.Id;
+							currentAuction.Seller = seller;
+							currentAuction.Status = auction.Status;
+							currentAuction.CategoryId = category.Id;
+							currentAuction.Category = category.Name;
+							auctionDict.Add(currentAuction.Id, currentAuction);
+						}
+
+						if (bid is not null && seenBids.Add(bid.Id))
+						{
+							bid.Bidder = bidder;
+							currentAuction.Bids.Add(bid);
+						}
+
+						return currentAuction;
+					},
+					splitOn: "Id"
+				);
+
+		return [.. auctionDict.Values.Select(a => new LightAuction(
+			a.Id,
+			a.Name,
+			a.Category ?? "Uncategorized",
+			a.Status,
+			a.Seller?.Username ?? "[Unknown]",
+			a.StartBid,
+			a.HighestBid?.Amount,
+			a.BuyoutPrice,
+			a.EndDate
+		))];
+	}
+
+	public Auction? GetById(int id)
+	{
+		throw new NotImplementedException();
+	}
+
+	public Response<int> CreateAuction(CreateAuctionRequest request)
+	{
+		throw new NotImplementedException();
+	}
+
+	public Response EndAuction(int id)
+	{
+		throw new NotImplementedException();
+	}
+}
