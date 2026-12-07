@@ -3,5 +3,9 @@ namespace Hamstra.Core.Models;
 public interface IRemoveable
 {
 	public DateTime? RemovedAt { get; set; }
-	public bool IsRemoved => RemovedAt.HasValue;
+}
+
+public static class RemoveableExtensions
+{
+	public static bool IsRemoved(this IRemoveable entity) => entity.RemovedAt.HasValue;
 }
