@@ -56,18 +56,20 @@ class SMain : IScene
 	void SetupMenus()
 	{
 		_menuGuest = new([
+			new(ConsoleKey.A, "Auctions", () => _deferredTransition = new SceneTransition.Push(SceneRepository.Auctions)),
 			new(ConsoleKey.L, "Login", () => _deferredTransition = new SceneTransition.Push(SceneRepository.Login)),
 			new(ConsoleKey.R, "Register", () => _deferredTransition = new SceneTransition.Push(SceneRepository.Register)),
-			new(ConsoleKey.A, "Admin menu", () => _deferredTransition = new SceneTransition.Push(SceneRepository.Admin)),
+			new(ConsoleKey.M, "Admin menu", () => _deferredTransition = new SceneTransition.Push(SceneRepository.Admin)),
 			new(ConsoleKey.Escape, "Exit", PromptExit),
-		]);
+	]);
 
 		_menuUser = new([
+			new(ConsoleKey.A, "Auctions", () => _deferredTransition = new SceneTransition.Push(SceneRepository.Auctions)),
 			new(ConsoleKey.P, "View profile", () => _deferredTransition = new SceneTransition.Push(SceneRepository.Profile)),
-			new(ConsoleKey.A, "Admin menu", () => _deferredTransition = new SceneTransition.Push(SceneRepository.Admin)),
+			new(ConsoleKey.M, "Admin menu", () => _deferredTransition = new SceneTransition.Push(SceneRepository.Admin)),
 			new(ConsoleKey.O, "Logout", Logout),
 			new(ConsoleKey.Escape, "Exit", PromptExit),
-		]);
+	]);
 	}
 
 	void Logout()

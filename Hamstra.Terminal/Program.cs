@@ -22,7 +22,11 @@ class Program
 
 		SqlUserRepository userRepository = new(connector);
 		UserService userService = new(userRepository);
-		SceneRepository.Initialize(userService);
+
+		SqlAuctionRepository auctionRepository = new(connector);
+		AuctionService auctionService = new(auctionRepository);
+
+		SceneRepository.Initialize(userService, auctionService);
 
 		Console.Clear();
 		SceneManager sm = new();
