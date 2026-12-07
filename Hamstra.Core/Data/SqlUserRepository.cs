@@ -5,7 +5,7 @@ using Hamstra.Core.Results;
 
 namespace Hamstra.Core.Data;
 
-public class SqlUserRepository(SqlDBConnector _database) : IUserRepository
+internal class SqlUserRepository(SqlDBConnector _database) : IUserRepository
 {
 
 	public User[] GetAll()
