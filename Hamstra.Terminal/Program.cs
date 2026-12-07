@@ -19,17 +19,17 @@ class Program
 			EnvValue("Database")
 		);
 
-		// SqlUserRepository userRepository = new(connector);
+		SqlUserRepository userRepository = new(connector);
 
-		// var allUsers = userRepository.GetAll();
+		var allUsers = userRepository.GetAll();
 
-		// Console.WriteLine("ALL Users:");
-		// foreach (var u in allUsers)
-		// 	Console.WriteLine($"{u.Id} ({u.Username}): {u.FullName} - {u.Address}");
+		Console.WriteLine("ALL Users:");
+		foreach (var u in allUsers)
+			Console.WriteLine($"{u.Id} ({u.Username}): {u.FullName} - {u.Address}");
 
-		// Console.WriteLine("----------------\nAll active users:");
-		// foreach (var u in allUsers.Where(u => !(u as IRemoveable).IsRemoved))
-		// 	Console.WriteLine($"{u.Id} ({u.Username}): {u.FullName} - {u.Address}");
+		Console.WriteLine("----------------\nAll active users:");
+		foreach (var u in allUsers.Where(u => !(u as IRemoveable).IsRemoved))
+			Console.WriteLine($"{u.Id} ({u.Username}): {u.FullName} - {u.Address}");
 	}
 
 	static string EnvValue(string key)
