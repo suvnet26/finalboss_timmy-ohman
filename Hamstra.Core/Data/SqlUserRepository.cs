@@ -34,7 +34,7 @@ public class SqlUserRepository(SqlDBConnector _database) : IUserRepository
 		return db.QuerySingleOrDefault<User>("SELECT * FROM User WHERE Username = @username;", new { username });
 	}
 
-	public Response RegisterUser(User user)
+	public Response<int> RegisterUser(User user)
 	{
 		using var db = _database.CreateConnection();
 
@@ -44,32 +44,34 @@ public class SqlUserRepository(SqlDBConnector _database) : IUserRepository
 		try
 		{
 
-			db.Execute($""" 
+			int id = db.Execute($""" 
 			INSERT INTO User (Username, PasswordHash, FirstName, LastName, Address, Email, SSN, CreatedAt, UpdatedAt, RemovedAt)
-			VALUES (@Username, @PasswordHash, @FirstName, @LastName, @Address, @Email, @SSN, @CreatedAt, @UpdatedAt, @RemovedAt)
+			VALUES (@Username, @PasswordHash, @FirstName, @LastName, @Address, @Email, @SSN, @CreatedAt, @UpdatedAt, @RemovedAt);
+			SELECT LAST_INSERT_ID();
 			""", user);
 
-			return new(ResponseStatus.Success);
+			return new(ResponseStatus.Success, id);
 		}
 		catch (MySqlException e) when (e.ErrorCode == MySqlErrorCode.DuplicateKeyEntry)
 		{
 			if (e.Message.Contains("UQ_User_Username", StringComparison.OrdinalIgnoreCase))
-				return new(ResponseStatus.Failed, "Username already exists.");
+				return new(ResponseStatus.Failed, -1, "Username already exists.");
 
 			if (e.Message.Contains("UQ_User_Email", StringComparison.OrdinalIgnoreCase))
-				return new(ResponseStatus.Failed, "Email already exists.");
+				return new(ResponseStatus.Failed, -1, "Email already exists.");
 
 			if (e.Message.Contains("UQ_User_SSN", StringComparison.OrdinalIgnoreCase))
-				return new(ResponseStatus.Failed, "SSN already exists.");
+				return new(ResponseStatus.Failed, -1, "SSN already exists.");
 
-			return new(ResponseStatus.Failed, "Unknown collision with existing database entry.");
+			return new(ResponseStatus.Failed, -1, "Unknown collision with existing database entry.");
 		}
 		catch (Exception e)
 		{
-			return new(ResponseStatus.Error, e.Message);
+			return new(ResponseStatus.Error, -1, e.Message);
 		}
 	}
 
+	// TODO: Move these into the service layer later!
 	public bool UsernameAvailable(string username)
 		=> GetByUsername(username) is null;
 
