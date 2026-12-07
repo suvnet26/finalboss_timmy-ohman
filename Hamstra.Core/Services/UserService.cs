@@ -58,17 +58,29 @@ public class UserService(IUserRepository userRepo, string pepper) : IUserService
 		return new(response.Status, null, response.Message);
 	}
 
-	public User[] GetAll()
-		=> _userRepo.GetAll();
+	public User[] GetAll(bool includeRemoved = false)
+		=> [.. _userRepo.GetAll().Where(u => IsVisible(u, includeRemoved))];
 
-	public User? GetById(int id)
-		=> _userRepo.GetById(id);
+	public User? GetById(int id, bool includeRemoved = false)
+	{
+		var user = _userRepo.GetById(id);
+		return IsVisible(_userRepo.GetById(id), includeRemoved) ? user : null;
+	}
 
-	public User? GetByUsername(string username)
-		=> _userRepo.GetByUsername(username);
+	public User? GetByUsername(string username, bool includeRemoved = false)
+	{
+		var user = _userRepo.GetByUsername(username);
+		return IsVisible(user, includeRemoved) ? user : null;
+	}
 
-	public User? GetByEmail(string email)
-		=> _userRepo.GetByEmail(email);
+	public User? GetByEmail(string email, bool includeRemoved = false)
+	{
+		var user = _userRepo.GetByEmail(email);
+		return IsVisible(user, includeRemoved) ? user : null;
+	}
+
+	static bool IsVisible(User? user, bool includeRemoved)
+		=> user is not null && (includeRemoved || !user.IsRemoved());
 
 	// TOOD: Add remove user, login, etc
 	// Login might not fit here since that is technically an Auth thing, but this project can't continue to grow...

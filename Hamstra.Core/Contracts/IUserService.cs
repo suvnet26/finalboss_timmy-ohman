@@ -4,10 +4,10 @@ using Hamstra.Core.Results;
 public interface IUserService
 {
 
-	public User[] GetAll();
-	User? GetById(int id);
-	User? GetByUsername(string username);
-	User? GetByEmail(string email);
+	public User[] GetAll(bool includeRemoved = false);
+	User? GetById(int id, bool includeRemoved = false);
+	User? GetByUsername(string username, bool includeRemoved = false);
+	User? GetByEmail(string email, bool includeRemoved = false);
 
 	public Response<User?> RegisterUser(RegisterUserRequest request);
 
