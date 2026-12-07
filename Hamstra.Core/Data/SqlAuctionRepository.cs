@@ -36,7 +36,7 @@ public class SqlAuctionRepository(SqlDBConnector _database) : IAuctionRepository
 		Dictionary<int, Auction> auctionDict = [];
 		HashSet<int> seenBids = [];
 
-		db.Query<Auction, LightUser, Category, BidEntry, LightUser, Auction>(
+		db.Query<Auction, LightUser, Category, Bid, LightUser, Auction>(
 					query,
 					(auction, seller, category, bid, bidder) =>
 					{
@@ -54,6 +54,7 @@ public class SqlAuctionRepository(SqlDBConnector _database) : IAuctionRepository
 						if (bid is not null && seenBids.Add(bid.Id))
 						{
 							bid.Bidder = bidder;
+							bid.AuctionId = currentAuction.Id;
 							currentAuction.Bids.Add(bid);
 						}
 
@@ -93,7 +94,7 @@ public class SqlAuctionRepository(SqlDBConnector _database) : IAuctionRepository
 		Auction? currentAuction = null;
 		HashSet<int> seenBids = [];
 
-		db.Query<Auction, LightUser, Category, BidEntry, LightUser, Auction>(
+		db.Query<Auction, LightUser, Category, Bid, LightUser, Auction>(
 			query,
 			(auction, seller, category, bid, bidder) =>
 			{
@@ -107,6 +108,7 @@ public class SqlAuctionRepository(SqlDBConnector _database) : IAuctionRepository
 				if (bid is not null && seenBids.Add(bid.Id))
 				{
 					bid.Bidder = bidder;
+					bid.AuctionId = currentAuction.Id;
 					currentAuction.Bids.Add(bid);
 				}
 
@@ -193,7 +195,7 @@ public class SqlAuctionRepository(SqlDBConnector _database) : IAuctionRepository
 		Dictionary<int, Auction> auctionDict = [];
 		HashSet<int> seenBids = [];
 
-		db.Query<Auction, LightUser, Category, BidEntry, LightUser, Auction>(
+		db.Query<Auction, LightUser, Category, Bid, LightUser, Auction>(
 			query,
 			(auction, seller, category, bid, bidder) =>
 			{
@@ -211,6 +213,7 @@ public class SqlAuctionRepository(SqlDBConnector _database) : IAuctionRepository
 				if (bid is not null && seenBids.Add(bid.Id))
 				{
 					bid.Bidder = bidder;
+					bid.AuctionId = currentAuction.Id;
 					currentAuction.Bids.Add(bid);
 				}
 
@@ -251,7 +254,7 @@ public class SqlAuctionRepository(SqlDBConnector _database) : IAuctionRepository
 		Dictionary<int, Auction> auctionDict = [];
 		HashSet<int> seenBids = [];
 
-		db.Query<Auction, LightUser, Category, BidEntry, LightUser, Auction>(
+		db.Query<Auction, LightUser, Category, Bid, LightUser, Auction>(
 			query,
 			(auction, seller, category, bid, bidder) =>
 			{
@@ -269,6 +272,7 @@ public class SqlAuctionRepository(SqlDBConnector _database) : IAuctionRepository
 				if (bid is not null && seenBids.Add(bid.Id))
 				{
 					bid.Bidder = bidder;
+					bid.AuctionId = currentAuction.Id;
 					currentAuction.Bids.Add(bid);
 				}
 
