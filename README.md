@@ -82,7 +82,7 @@ Enter -> Auctions -> Done.
 Enter -> Login -> Auctions -> Select Auction -> Place bid -> Fill form -> Done.
 Enter -> Auctions -> Select Auction -> Place bid -> Login -> Fill form -> Done.
 
-> I want to change password
+> I want to change password ✅
 
 Enter -> Login -> My account -> Settings -> Change password -> Fill form -> Done.
 
