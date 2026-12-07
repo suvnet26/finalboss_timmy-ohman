@@ -1,6 +1,4 @@
-using Hamstra.Core.Contracts;
-
-namespace Hamstra.Terminal;
+namespace Hamstra.Terminal.Scenes;
 
 static class SceneRepository
 {
@@ -9,13 +7,15 @@ static class SceneRepository
 	public static SRegister Register { get; private set; } = null!;
 	public static SAdmin Admin { get; private set; } = null!;
 	public static SUsers Users { get; private set; } = null!;
+	public static SProfile Profile { get; private set; } = null!;
 
 	public static void Initialize(IUserService userService)
 	{
 		Main = new SMain();
-		Login = new SLogin();
+		Login = new SLogin(userService);
 		Register = new SRegister(userService);
 		Admin = new SAdmin();
 		Users = new SUsers(userService);
+		Profile = new SProfile();
 	}
 }

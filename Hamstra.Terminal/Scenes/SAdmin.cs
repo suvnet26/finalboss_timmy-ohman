@@ -1,6 +1,7 @@
+using Hamstra.Terminal.Shared;
 using RiverScenes;
 
-namespace Hamstra.Terminal;
+namespace Hamstra.Terminal.Scenes;
 
 class SAdmin : IScene
 {
@@ -30,7 +31,9 @@ class SAdmin : IScene
 		{
 			Console.Clear();
 			Console.WriteLine("=====~* HAMSTRA *~=====");
+			Console.WriteLine(GlobalState.BrowsingAs);
 			Console.WriteLine("Admin menu");
+			Console.WriteLine();
 			Console.WriteLine(_menu.MenuRows);
 
 			var a = _menu.GetAction(Console.ReadKey(intercept: true).Key);

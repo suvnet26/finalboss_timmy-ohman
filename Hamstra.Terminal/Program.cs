@@ -1,6 +1,7 @@
 ﻿using DotNetEnv;
 using Hamstra.Core.Data;
 using Hamstra.Core.Services;
+using Hamstra.Terminal.Scenes;
 using RiverScenes;
 
 namespace Hamstra.Terminal;

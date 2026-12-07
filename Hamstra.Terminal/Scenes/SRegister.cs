@@ -2,7 +2,7 @@ using Hamstra.Core.Models;
 using Hamstra.Core.Results;
 using RiverScenes;
 
-namespace Hamstra.Terminal;
+namespace Hamstra.Terminal.Scenes;
 
 class SRegister(IUserService _users) : IScene
 {

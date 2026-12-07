@@ -1,7 +1,8 @@
 using Hamstra.Core.Models;
+using Hamstra.Terminal.Shared;
 using RiverScenes;
 
-namespace Hamstra.Terminal;
+namespace Hamstra.Terminal.Scenes;
 
 class SUsers : IScene
 {
@@ -34,6 +35,8 @@ class SUsers : IScene
 		{
 			Console.Clear();
 			Console.WriteLine("=====~* HAMSTRA *~=====");
+			Console.WriteLine(GlobalState.BrowsingAs);
+			Console.WriteLine();
 			Console.WriteLine("Manage users");
 			Console.WriteLine(_menu.MenuRows);
 

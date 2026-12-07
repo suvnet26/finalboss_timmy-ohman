@@ -1,25 +1,20 @@
+using Hamstra.Terminal.Shared;
 using RiverScenes;
 
-namespace Hamstra.Terminal;
+namespace Hamstra.Terminal.Scenes;
 
 class SMain : IScene
 {
 	SceneTransition? _deferredTransition;
-	readonly Menu _menu;
 
-	public SMain()
-	{
-		_menu = new([
-			new(ConsoleKey.L, "Login", () => _deferredTransition = new SceneTransition.Push(SceneRepository.Login)),
-			new(ConsoleKey.R, "Register", () => _deferredTransition = new SceneTransition.Push(SceneRepository.Register)),
-			new(ConsoleKey.A, "Admin menu", () => _deferredTransition = new SceneTransition.Push(SceneRepository.Admin)),
-			new(ConsoleKey.Escape, "Exit", PromptExit),
-		]);
-	}
+	Menu _menuGuest = null!;
+	Menu _menuUser = null!;
+	Menu _currentMenu = null!;
 
 	public void Enter()
 	{
 		_deferredTransition = null;
+		SetupMenus();
 	}
 
 	public void Exit()
@@ -30,12 +25,18 @@ class SMain : IScene
 	{
 		while (true)
 		{
+			_currentMenu = GlobalState.CurrentUser is not null
+				? _menuUser
+				: _menuGuest;
+
 			Console.Clear();
 			Console.WriteLine("=====~* HAMSTRA *~=====");
+			Console.WriteLine(GlobalState.BrowsingAs);
 			Console.WriteLine("Start");
-			Console.WriteLine(_menu.MenuRows);
+			Console.WriteLine();
+			Console.WriteLine(_currentMenu.MenuRows);
 
-			var a = _menu.GetAction(Console.ReadKey(intercept: true).Key);
+			var a = _currentMenu.GetAction(Console.ReadKey(intercept: true).Key);
 			if (a is null)
 			{
 				Console.WriteLine("Not a valid choice!");
@@ -50,6 +51,31 @@ class SMain : IScene
 			if (_deferredTransition is not null)
 				return _deferredTransition;
 		}
+	}
+
+	void SetupMenus()
+	{
+		_menuGuest = new([
+			new(ConsoleKey.L, "Login", () => _deferredTransition = new SceneTransition.Push(SceneRepository.Login)),
+			new(ConsoleKey.R, "Register", () => _deferredTransition = new SceneTransition.Push(SceneRepository.Register)),
+			new(ConsoleKey.A, "Admin menu", () => _deferredTransition = new SceneTransition.Push(SceneRepository.Admin)),
+			new(ConsoleKey.Escape, "Exit", PromptExit),
+		]);
+
+		_menuUser = new([
+			new(ConsoleKey.P, "View profile", () => _deferredTransition = new SceneTransition.Push(SceneRepository.Profile)),
+			new(ConsoleKey.A, "Admin menu", () => _deferredTransition = new SceneTransition.Push(SceneRepository.Admin)),
+			new(ConsoleKey.O, "Logout", Logout),
+			new(ConsoleKey.Escape, "Exit", PromptExit),
+		]);
+	}
+
+	void Logout()
+	{
+		GlobalState.CurrentUser = null;
+		Console.WriteLine("\nYou have been logged out.");
+		Console.WriteLine("Press any key to continue...");
+		Console.ReadKey(intercept: true);
 	}
 
 	void PromptExit()
