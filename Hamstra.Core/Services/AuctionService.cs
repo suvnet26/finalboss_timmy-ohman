@@ -55,6 +55,12 @@ public class AuctionService(IAuctionRepository auctionRepo) : IAuctionService
 			auction.Status != AuctionStatus.Draft &&
 			(includeInactive || auction.Status == AuctionStatus.Active);
 
+	public LightAuction[] GetAuctionsByBidder(int userId)
+		=> _auctionRepo.GetAuctionsByBidder(userId);
+
+	public LightAuction[] GetAuctionsBySeller(int userId)
+		=> _auctionRepo.GetAuctionsBySeller(userId);
+
 	// Might not need this override since each time we call for a specidfic auction
 	// The implication is already that we're interersted no matter if it's inactive.
 	// static bool IsVisible(Auction? auction, bool includeInactive)
