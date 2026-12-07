@@ -90,9 +90,12 @@ class SCreateAuction(IAuctionService _auctions) : IScene
 		DateTime now = DateTime.UtcNow;
 		DateTime endDate = now.AddDays(durationDays);
 
+		// Right now we dont have a flow for drafts
+		// And we might nvere have tbh.
 		var request = new CreateAuctionRequest(
 			SellerId: currentUser.Id,
 			CategoryId: categoryId,
+			StatusId: (int)AuctionStatus.Active,
 			Name: name,
 			Description: description,
 			StartBid: startBid,
