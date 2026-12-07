@@ -109,9 +109,9 @@ Enter -> Login -> My account -> Auction history -> Won auctions -> Done.
 
 ### User
 
-- Register
-- Login
-- Unique email / username
+- Register ✅
+- Login ✅
+- Unique email / username ✅
 - A user can get barred
 -   - Barred users have a reason
 - Auction history
@@ -123,11 +123,11 @@ Enter -> Login -> My account -> Auction history -> Won auctions -> Done.
 - Any user can place a bid on any auction that isn't their own
 - Each user must always place a **unique** amount
 - Each bid must be higher than the leading bid
-- Users can start an auction at any time
--   - Start date
--   - End date
--   - Buyout price (Optional)
-- Bid history
+- Users can start an auction at any time ✅
+-   - Start date ✅
+-   - End date ✅
+-   - Buyout price (Optional) ✅
+- Bid history ✅
 
 ### Notifications
 
