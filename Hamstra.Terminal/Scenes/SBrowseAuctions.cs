@@ -63,8 +63,8 @@ class SBrowseAuctions(IAuctionService _auctions) : IScene
 		Console.WriteLine($"Status:        {auction.Status}");
 		Console.WriteLine($"Category:      {auction.Category ?? "None"}");
 		Console.WriteLine($"Seller:        {(auction.Seller is not null ? $"@{auction.Seller.Username}" : $"User #{auction.SellerId}")}");
-		Console.WriteLine($"Starting Bid:  {auction.StartBid:C}");
-		Console.WriteLine($"Buyout Price:  {(auction.BuyoutPrice.HasValue ? $"{auction.BuyoutPrice.Value:C}" : "None")}");
+		Console.WriteLine($"Starting Bid:  {FormatSek(auction.StartBid)}");
+		Console.WriteLine($"Buyout Price:  {(auction.BuyoutPrice.HasValue ? FormatSek(auction.BuyoutPrice.Value) : "None")}");
 		Console.WriteLine($"Ends At:       {auction.EndDate:yyyy-MM-dd HH:mm}");
 		Console.WriteLine($"\nDescription:\n{auction.Description}\n");
 
@@ -75,7 +75,7 @@ class SBrowseAuctions(IAuctionService _auctions) : IScene
 		}
 		else
 		{
-			Console.WriteLine($"Highest Bid:   {auction.HighestBid?.Amount:C} (by User #{auction.HighestBid?.UserId})");
+			Console.WriteLine($"Highest Bid:   {FormatSek(auction.HighestBid?.Amount ?? 0)} (by @{auction.HighestBid?.Bidder?.Username})");
 			Console.WriteLine($"Total Bids:    {auction.Bids.Count}");
 		}
 
@@ -91,18 +91,20 @@ class SBrowseAuctions(IAuctionService _auctions) : IScene
 			return;
 		}
 
-		Console.WriteLine($"{"ID",-5} {"Item",-24} {"Category",-14} {"Current / Start",-18} {"Seller",-14} {"End Date"}");
-		Console.WriteLine(new string('-', 85));
+		Console.WriteLine($"{"ID",-5} {"Item",-24} {"Category",-14} {"Current / Start",-20} {"Seller",-14} {"End Date"}");
+		Console.WriteLine(new string('-', 87));
 
 		foreach (var a in list)
 		{
 			string currentPrice = a.HighestBid.HasValue
-				? $"{a.HighestBid.Value:C}"
-				: $"{a.StartBid:C} (start)";
+				? FormatSek(a.HighestBid.Value)
+				: $"{FormatSek(a.StartBid)} (start)";
 
-			Console.WriteLine($"#{a.Id,-4} {Truncate(a.Name, 22),-24} {Truncate(a.CategoryName, 12),-14} {currentPrice,-18} {Truncate(a.SellerUsername, 12),-14} {a.EndDate:yyyy-MM-dd}");
+			Console.WriteLine($"#{a.Id,-4} {Truncate(a.Name, 22),-24} {Truncate(a.CategoryName, 12),-14} {currentPrice,-20} {Truncate(a.SellerUsername, 12),-14} {a.EndDate:yyyy-MM-dd}");
 		}
 	}
+
+	static string FormatSek(decimal amount) => $"{amount:N0} SEK";
 
 	static string Truncate(string? value, int maxLen)
 	{
