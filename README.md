@@ -147,3 +147,12 @@ Enter -> Login -> My account -> Auction history -> Won auctions -> Done.
 - Users
 -   - Can be removed
 -   - Can be barred
+
+## A note on AI usage (Requirement)
+
+Since this is the user-facing side of the application I will be using a lot of AI generated throwaway code for the menus.  
+This is because the project grades my ability to connect the database, service and business layer - not my ability to create nice looking user flows.  
+I will be feeding the AI my homebrew scene framework "RiverScenes" and just let it go ham with the menus.
+
+Please note that generative AI will only be used in the presentation layer of the project.  
+Everything else is man-made, which will also be apparent during our examination-interview.
