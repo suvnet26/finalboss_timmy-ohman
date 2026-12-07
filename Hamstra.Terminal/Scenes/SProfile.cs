@@ -109,7 +109,8 @@ class SProfile(IUserService _users) : IScene
 		Console.WriteLine();
 		if (response.Status == ResponseStatus.Success && response.Payload is { } newHash)
 		{
-			currentUser.PasswordHash = newHash;
+			// Hacky, but whatever. We just re-hydrate the entire user.
+			GlobalState.CurrentUser = _users.GetById(currentUser.Id);
 			Console.WriteLine("Password updated successfully!");
 		}
 		else
