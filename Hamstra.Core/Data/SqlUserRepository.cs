@@ -46,8 +46,8 @@ public class SqlUserRepository(SqlDBConnector _database) : IUserRepository
 
 			int id = db.Execute($""" 
 			INSERT INTO User (Username, PasswordHash, FirstName, LastName, Address, Email, SSN, CreatedAt, UpdatedAt, RemovedAt)
-			VALUES (@Username, @PasswordHash, @FirstName, @LastName, @Address, @Email, @SSN, @CreatedAt, @UpdatedAt, @RemovedAt);
-			SELECT LAST_INSERT_ID();
+			VALUES (@Username, @PasswordHash, @FirstName, @LastName, @Address, @Email, @SSN, @CreatedAt, @UpdatedAt, @RemovedAt)
+			RETURNING Id;
 			""", user);
 
 			return new(ResponseStatus.Success, id);
