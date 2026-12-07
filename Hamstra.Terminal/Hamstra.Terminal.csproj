@@ -10,7 +10,7 @@
 
   <ItemGroup>
   	<Reference Include="RiverScenes">
-    	<HintPath>./lib/RiverScenes.dll</HintPath>
+    	<HintPath>lib/RiverScenes.dll</HintPath>
   	</Reference>
   </ItemGroup>
 
