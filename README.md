@@ -65,11 +65,11 @@ Used to fetch applicsation data from both SQL and RAM-based test lists.
 
 ## Flows / User stories
 
-> I want to create an account.
+> I want to create an account. ✅
 
 Enter -> Register -> Fill form -> Done.
 
-> I want to create an auction.
+> I want to create an auction. ✅
 
 Enter -> Login -> Auctions -> Create auction -> Fill form -> Done.
 
