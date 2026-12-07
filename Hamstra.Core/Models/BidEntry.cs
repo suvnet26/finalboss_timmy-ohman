@@ -1,6 +1,6 @@
 namespace Hamstra.Core.Models;
 
-public class BidEntry // or public record BidEntry
+public class BidEntry
 {
 	public int Id { get; set; }
 	public int UserId { get; set; }
