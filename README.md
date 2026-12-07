@@ -24,6 +24,11 @@ Though a full set of queries to create your own server with test data exists und
 
 ## Notes to self
 
+**IMPORTANT**  
+Validation is a **SERVICE JOB**. The Repository is a dum-dum and will just register whatever is received.  
+The Services will actually validate that the object is eligable before sending it on!  
+The repos will probably be internalized using the `ìnternal` keyword so that we don't mess that one up by accident.
+
 UI / Test -> Service -> Repository  
 The Service handles the business logic, like "PlaceBid" and uses DI for the Repo, which is just a state.  
 Using a separate DB for testing is called integration testing - which is another dicipline entirely.
