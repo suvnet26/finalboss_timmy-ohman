@@ -112,12 +112,17 @@ public class UserService(IUserRepository userRepo) : IUserService
 
 	public Response<string?> ChangePassword(User user, string currentPassword, string newPassword)
 	{
-		string hash = Crypt.HashPassword(currentPassword);
 
-		if (hash != user.PasswordHash)
+		if (!Crypt.Verify(currentPassword, user.PasswordHash))
 			return new(ResponseStatus.Failed, null, "Authentication failed.");
 
-		hash = Crypt.HashPassword(currentPassword);
+		if (string.IsNullOrWhiteSpace(newPassword))
+			return new(ResponseStatus.Failed, null, "Password cannot be empty.");
+
+		// TODO: Add password verification here later using the same verifier as in the other method
+		// (Once it's created)
+
+		string hash = Crypt.HashPassword(newPassword);
 
 		var response = _userRepo.ChangePassword(user.Id, hash);
 
