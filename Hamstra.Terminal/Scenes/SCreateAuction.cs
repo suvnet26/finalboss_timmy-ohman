@@ -6,6 +6,9 @@ using RiverScenes;
 
 namespace Hamstra.Terminal.Scenes;
 
+// TODO: Add Category service and use in this flow.
+// We must be able to see what available auction categories there are.
+
 class SCreateAuction(IAuctionService _auctions) : IScene
 {
 	public void Enter()
