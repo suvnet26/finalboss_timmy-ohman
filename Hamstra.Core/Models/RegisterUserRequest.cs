@@ -7,5 +7,5 @@ public record RegisterUserRequest(
 	string LastName,
 	string Address,
 	string Email,
-	string? SSN = null
+	string SSN
 );
