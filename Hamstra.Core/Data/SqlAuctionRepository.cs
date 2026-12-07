@@ -45,7 +45,7 @@ public class SqlAuctionRepository(SqlDBConnector _database) : IAuctionRepository
 							currentAuction = auction;
 							currentAuction.SellerId = seller.Id;
 							currentAuction.Seller = seller;
-							currentAuction.Status = auction.Status;
+							currentAuction.StatusId = auction.StatusId;
 							currentAuction.CategoryId = category.Id;
 							currentAuction.Category = category.Name;
 							auctionDict.Add(currentAuction.Id, currentAuction);

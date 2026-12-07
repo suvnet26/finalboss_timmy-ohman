@@ -5,7 +5,7 @@ public class Auction : IAuditable
 {
 	public int Id { get; set; }
 	public int SellerId { get; set; }
-	public AuctionStatus Status { get; set; } = AuctionStatus.None;
+	public int StatusId { get; set; } = 0;
 	public int CategoryId { get; set; }
 
 	public string Name { get; set; } = string.Empty;
@@ -18,6 +18,10 @@ public class Auction : IAuditable
 
 	public DateTime CreatedAt { get; set; } = DateTime.Now;
 	public DateTime UpdatedAt { get; set; } = DateTime.Now;
+
+
+	// Hydrated
+	public AuctionStatus Status => (AuctionStatus)StatusId;
 
 	// References
 	public string? Category { get; set; } = null;
