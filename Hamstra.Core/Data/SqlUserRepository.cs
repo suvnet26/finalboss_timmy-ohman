@@ -6,8 +6,7 @@ using MySqlConnector;
 
 namespace Hamstra.Core.Data;
 
-// TODO: MAKE THIS INTERNAL ONCE WE HAVE A SERVICE!!!!!
-public class SqlUserRepository(SqlDBConnector _database) : IUserRepository
+internal class SqlUserRepository(SqlDBConnector _database) : IUserRepository
 {
 
 	public User[] GetAll()
@@ -71,11 +70,4 @@ public class SqlUserRepository(SqlDBConnector _database) : IUserRepository
 			return new(ResponseStatus.Error, -1, e.Message);
 		}
 	}
-
-	// TODO: Move these into the service layer later!
-	public bool UsernameAvailable(string username)
-		=> GetByUsername(username) is null;
-
-	public bool EmailAvailable(string email)
-		=> GetByEmail(email) is null;
 }

@@ -16,8 +16,6 @@ public interface IUserRepository
 	/// <returns>The ID of the newly added user. Defaults to <c>-1</c> on fail. </returns>
 	Response<int> RegisterUser(User user);
 
-	bool UsernameAvailable(string username);
-	bool EmailAvailable(string email);
 
 	// TODO: Add more business layer endpoints here later
 	// Like: RegisterNew, Remove, etc..
