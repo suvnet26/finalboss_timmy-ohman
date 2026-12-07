@@ -8,8 +8,8 @@ namespace Hamstra.Core.Contracts;
 
 public interface IAuctionService
 {
-	LightAuction[] GetAll(bool includeInactive = false);
-	Auction? GetById(int id);
+	public LightAuction[] GetAll(bool includeInactive = false);
+	public Auction? GetById(int id);
 
 	public Response<Auction?> CreateAuction(CreateAuctionRequest request);
 	public Response EndAuction(int id);

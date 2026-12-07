@@ -7,8 +7,8 @@ public interface IAuctionRepository
 {
 	// This does not scale since we use LINQ for the entire DB.
 	// We should be passing a limit and an offset if we're doing this correctly.
-	LightAuction[] GetAll();
-	Auction? GetById(int id);
+	public LightAuction[] GetAll();
+	public Auction? GetById(int id);
 
 	public Response EndAuction(int id);
 

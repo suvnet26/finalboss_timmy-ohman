@@ -5,16 +5,18 @@ namespace Hamstra.Core.Contracts;
 
 public interface IUserRepository
 {
-	User[] GetAll();
-	User? GetById(int id);
-	User? GetByUsername(string username);
-	User? GetByEmail(string email);
+	public User[] GetAll();
+	public User? GetById(int id);
+	public User? GetByUsername(string username);
+	public User? GetByEmail(string email);
 
 	/// <summary>
 	/// Adds a user to the repository and returns their ID.
 	/// </summary>
 	/// <returns>The ID of the newly added user. Defaults to <c>-1</c> on fail. </returns>
-	Response<int> AddUser(User user);
+	public Response<int> AddUser(User user);
+
+	public Response ChangePassword(int id, string newPassword);
 
 
 	// TODO: Add more business layer endpoints here later
