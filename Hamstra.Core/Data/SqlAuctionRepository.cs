@@ -77,7 +77,46 @@ public class SqlAuctionRepository(SqlDBConnector _database) : IAuctionRepository
 
 	public Auction? GetById(int id)
 	{
-		throw new NotImplementedException();
+		using var db = _database.CreateConnection();
+
+		const string query = """
+            SELECT a.*, u.*, c.*, b.*, bu.*
+            FROM Auction a
+            JOIN User u ON u.Id = a.SellerId
+            JOIN Category c ON c.Id = a.CategoryId
+            LEFT JOIN Bid b ON b.AuctionId = a.Id
+            LEFT JOIN User bu ON bu.Id = b.UserId
+            WHERE a.Id = @id
+            ORDER BY b.Amount DESC;
+        """;
+
+		Auction? currentAuction = null;
+		HashSet<int> seenBids = [];
+
+		db.Query<Auction, LightUser, Category, BidEntry, LightUser, Auction>(
+			query,
+			(auction, seller, category, bid, bidder) =>
+			{
+				if (currentAuction is null)
+				{
+					currentAuction = auction;
+					currentAuction.Seller = seller;
+					currentAuction.Category = category.Name;
+				}
+
+				if (bid is not null && seenBids.Add(bid.Id))
+				{
+					bid.Bidder = bidder;
+					currentAuction.Bids.Add(bid);
+				}
+
+				return currentAuction;
+			},
+			new { id },
+			splitOn: "Id"
+		);
+
+		return currentAuction;
 	}
 
 	public Response<int> CreateAuction(CreateAuctionRequest request)
