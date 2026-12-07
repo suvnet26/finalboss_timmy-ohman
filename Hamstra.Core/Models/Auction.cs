@@ -1,5 +1,6 @@
 using Hamstra.Core.Contracts;
-using Hamstra.Core.Models;
+
+namespace Hamstra.Core.Models;
 
 public class Auction : IAuditable
 {
@@ -16,8 +17,8 @@ public class Auction : IAuditable
 	public DateTime StartDate { get; set; }
 	public DateTime EndDate { get; set; }
 
-	public DateTime CreatedAt { get; set; } = DateTime.Now;
-	public DateTime UpdatedAt { get; set; } = DateTime.Now;
+	public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+	public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
 
 
 	// Hydrated

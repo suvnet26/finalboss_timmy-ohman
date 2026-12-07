@@ -14,8 +14,8 @@ public class User : IAuditable, IRemoveable
 	public string Address { get; set; } = string.Empty;
 	public string? SSN { get; set; } = null;
 
-	public DateTime CreatedAt { get; set; } = DateTime.Now;
-	public DateTime UpdatedAt { get; set; } = DateTime.Now;
+	public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+	public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
 	public DateTime? RemovedAt { get; set; } = null;
 
 	/// <summary>Returns the user as a soft-deleted row. Meaning GDPR fields are cleared.</summary>
