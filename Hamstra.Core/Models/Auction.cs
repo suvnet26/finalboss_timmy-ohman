@@ -1,3 +1,4 @@
+using Hamstra.Core.Contracts;
 using Hamstra.Core.Models;
 
 public class Auction : IAuditable
@@ -20,5 +21,5 @@ public class Auction : IAuditable
 
 	// References
 	public string? Category { get; set; } = null;
-	public User? Seller { get; set; } = null;
+	public LightUser? Seller { get; set; } = null;
 }
