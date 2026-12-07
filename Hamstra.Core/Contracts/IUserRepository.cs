@@ -16,7 +16,7 @@ public interface IUserRepository
 	/// <returns>The ID of the newly added user. Defaults to <c>-1</c> on fail. </returns>
 	public Response<int> AddUser(User user);
 
-	public Response ChangePassword(int id, string newPassword);
+	public Response ChangePassword(int id, string newPasswordHash);
 
 
 	// TODO: Add more business layer endpoints here later

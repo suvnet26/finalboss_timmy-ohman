@@ -110,6 +110,23 @@ public class UserService(IUserRepository userRepo) : IUserService
 	static bool IsVisible(User? user, bool includeRemoved)
 		=> user is not null && (includeRemoved || !user.IsRemoved());
 
+	public Response<string?> ChangePassword(User user, string currentPassword, string newPassword)
+	{
+		string hash = Crypt.HashPassword(currentPassword);
+
+		if (hash != user.PasswordHash)
+			return new(ResponseStatus.Failed, null, "Authentication failed.");
+
+		hash = Crypt.HashPassword(currentPassword);
+
+		var response = _userRepo.ChangePassword(user.Id, hash);
+
+		if (response.Status == ResponseStatus.Success)
+			return new(ResponseStatus.Success, hash, null);
+
+		return new(ResponseStatus.Error, null, response.Message);
+	}
+
 	// TOOD: Add remove user, login, etc
 	// Login might not fit here since that is technically an Auth thing, but this project can't continue to grow...
 }

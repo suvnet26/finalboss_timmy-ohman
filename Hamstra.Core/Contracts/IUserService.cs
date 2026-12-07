@@ -13,7 +13,8 @@ public interface IUserService
 
 	public Response<User?> RegisterUser(RegisterUserRequest request);
 	public Response<User?> Login(string usernameOrEmail, string password);
-	public Response ChangePassword(int id, string newPassword);
+	/// <returns>The new hash</returns>
+	public Response<string?> ChangePassword(User user, string currentPassword, string newPassword);
 
 	public bool UsernameAvailable(string username);
 	public bool EmailAvailable(string email);
