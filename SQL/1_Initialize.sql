@@ -13,16 +13,16 @@ DROP TABLE IF EXISTS BarredUser;
 DROP TABLE IF EXISTS User;
 
 CREATE TABLE User (
-  Id        INT NOT NULL AUTO_INCREMENT,
-  Username  VARCHAR(64) NULL,
-  Password  VARCHAR(255) NOT NULL,
-  FirstName VARCHAR(64) NOT NULL,
-  LastName  VARCHAR(64) NOT NULL,
-  Address   VARCHAR(255) NOT NULL,
-  SSN       CHAR(12) NULL,
-  CreatedAt DATETIME NOT NULL,
-  UpdatedAt DATETIME NOT NULL,
-  RemovedAt DATETIME NULL,
+  Id           INT NOT NULL AUTO_INCREMENT,
+  Username     VARCHAR(64) NULL,
+  PasswordHash VARCHAR(255) NULL,
+  FirstName    VARCHAR(64) NOT NULL,
+  LastName     VARCHAR(64) NOT NULL,
+  Address      VARCHAR(255) NOT NULL,
+  SSN          CHAR(12) NULL,
+  CreatedAt    DATETIME NOT NULL,
+  UpdatedAt    DATETIME NOT NULL,
+  RemovedAt    DATETIME NULL,
   PRIMARY KEY (Id),
   CONSTRAINT UQ_User_Username UNIQUE (Username),
   CONSTRAINT UQ_User_SSN UNIQUE (SSN)
