@@ -88,9 +88,9 @@ public class SqlUserRepository(SqlDBConnector _database) : IUserRepository
 		{
 			int rows = db.Execute("""
 			UPDATE User
-			SET PasswordHash = @newPasswordHash
+			SET PasswordHash = @newPasswordHash, UpdatedAt = @updatedAt
 			WHERE Id = @id;
-			""", new { id, newPasswordHash });
+			""", new { id, newPasswordHash, updatedAt = DateTime.UtcNow });
 
 			if (rows > 0)
 				return new(ResponseStatus.Success);
