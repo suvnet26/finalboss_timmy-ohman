@@ -10,7 +10,30 @@ public class AuctionService(IAuctionRepository auctionRepo) : IAuctionService
 
 	public Response<Auction?> CreateAuction(CreateAuctionRequest request)
 	{
-		throw new NotImplementedException();
+		// I think we could validate some things here, I just don't know what.
+		// It kinda feels like a passthrough router as is, but idk what else to do.
+		var auction = new Auction()
+		{
+			SellerId = request.SellerId,
+			StatusId = request.StatusId,
+			CategoryId = request.CategoryId,
+			Name = request.Name,
+			Description = request.Description,
+			StartBid = request.StartBid,
+			BuyoutPrice = request.BuyoutPrice,
+			StartDate = request.StartDate,
+			EndDate = request.EndDate
+		};
+
+		var response = _auctionRepo.AddAuction(auction);
+
+		if (response.Status == ResponseStatus.Success)
+		{
+			auction.Id = response.Payload;
+			return new(response.Status, auction);
+		}
+
+		return new(response.Status, null, response.Message);
 	}
 
 	public Response EndAuction(int id)
