@@ -21,7 +21,7 @@ static class SceneRepository
 		Register = new SRegister(userService);
 		Admin = new SAdmin();
 		Users = new SUsers(userService);
-		Profile = new SProfile();
+		Profile = new SProfile(userService);
 		Auctions = new SAuctions(auctionService);
 		BrowseAuctions = new SBrowseAuctions(auctionService);
 		CreateAuction = new SCreateAuction(auctionService);

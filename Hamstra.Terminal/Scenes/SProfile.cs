@@ -1,9 +1,11 @@
+using Hamstra.Core.Contracts;
+using Hamstra.Core.Results;
 using Hamstra.Terminal.Shared;
 using RiverScenes;
 
 namespace Hamstra.Terminal.Scenes;
 
-class SProfile : IScene
+class SProfile(IUserService _users) : IScene
 {
 	SceneTransition? _deferredTransition;
 	Menu _menu = null!;
@@ -13,6 +15,7 @@ class SProfile : IScene
 		_deferredTransition = null;
 
 		_menu = new([
+			new(ConsoleKey.C, "Change password", ChangePassword),
 			new(ConsoleKey.Escape, "Back", () => _deferredTransition = new SceneTransition.Pop()),
 		]);
 	}
@@ -64,5 +67,94 @@ class SProfile : IScene
 			if (_deferredTransition is not null)
 				return _deferredTransition;
 		}
+	}
+
+	void ChangePassword()
+	{
+		if (GlobalState.CurrentUser is not { } currentUser)
+			return;
+
+		Console.Clear();
+		Console.WriteLine("=====~* CHANGE PASSWORD *~=====");
+		Console.WriteLine("Type /a at any prompt to abort.\n");
+
+		Console.Write("Current password: ");
+		string currentPassword = ReadMaskedPassword();
+		if (currentPassword == "/a") return;
+
+		Console.Write("New password: ");
+		string newPassword = ReadMaskedPassword();
+		if (newPassword == "/a") return;
+
+		if (string.IsNullOrWhiteSpace(newPassword))
+		{
+			Console.WriteLine("\nNew password cannot be empty.");
+			Pause();
+			return;
+		}
+
+		Console.Write("Confirm new password: ");
+		string confirmPassword = ReadMaskedPassword();
+		if (confirmPassword == "/a") return;
+
+		if (newPassword != confirmPassword)
+		{
+			Console.WriteLine("\nPasswords do not match.");
+			Pause();
+			return;
+		}
+
+		var response = _users.ChangePassword(currentUser, currentPassword, newPassword);
+
+		Console.WriteLine();
+		if (response.Status == ResponseStatus.Success && response.Payload is { } newHash)
+		{
+			currentUser.PasswordHash = newHash;
+			Console.WriteLine("Password updated successfully!");
+		}
+		else
+		{
+			Console.WriteLine($"Failed to update password: {response.Message}");
+		}
+
+		Pause();
+	}
+
+	static string ReadMaskedPassword()
+	{
+		string password = string.Empty;
+
+		while (true)
+		{
+			var keyInfo = Console.ReadKey(intercept: true);
+
+			if (keyInfo.Key == ConsoleKey.Enter)
+			{
+				Console.WriteLine();
+				return password;
+			}
+
+			if (keyInfo.Key == ConsoleKey.Backspace)
+			{
+				if (password.Length > 0)
+				{
+					password = password[..^1];
+					Console.Write("\b \b");
+				}
+				continue;
+			}
+
+			if (!char.IsControl(keyInfo.KeyChar))
+			{
+				password += keyInfo.KeyChar;
+				Console.Write('*');
+			}
+		}
+	}
+
+	static void Pause()
+	{
+		Console.WriteLine("\nPress any key to continue...");
+		Console.ReadKey(intercept: true);
 	}
 }
