@@ -10,6 +10,9 @@ public interface IAuctionRepository
 	public LightAuction[] GetAll();
 	public Auction? GetById(int id);
 
+	public LightAuction[] GetAuctionsByBidder(int userId);
+	public LightAuction[] GetAuctionsBySeller(int userId);
+
 	public Response EndAuction(int id);
 
 	/// <summary>

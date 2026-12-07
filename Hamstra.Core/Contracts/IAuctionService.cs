@@ -11,6 +11,9 @@ public interface IAuctionService
 	public LightAuction[] GetAll(bool includeInactive = false);
 	public Auction? GetById(int id);
 
+	public LightAuction[] GetAuctionsByBidder(int userId);
+	public LightAuction[] GetAuctionsBySeller(int userId);
+
 	public Response<Auction?> CreateAuction(CreateAuctionRequest request);
 	public Response EndAuction(int id);
 }

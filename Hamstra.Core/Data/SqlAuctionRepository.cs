@@ -159,4 +159,135 @@ public class SqlAuctionRepository(SqlDBConnector _database) : IAuctionRepository
 	{
 		throw new NotImplementedException();
 	}
+
+	public LightAuction[] GetAuctionsByBidder(int userId)
+	{
+		using var db = _database.CreateConnection();
+
+		/*
+			NOTE TO SELF (How WHERE EXISTS works):
+				It's just a sub-query that returns a result table with values.
+				The SELECT 1 is a shorthand for not caring about the data and just 
+				getting something at all. 
+
+				So we just check if there are bids on this auction from the requested user.
+				
+			Note:
+				This is new to me. I have no idea how this affects the query performance.
+		*/
+
+		const string query = """
+			SELECT a.*, su.*, c.*, b.*, bu.*
+				FROM Auction a
+				JOIN User su ON su.Id = a.SellerId
+				JOIN Category c ON c.Id = a.CategoryId
+				LEFT JOIN Bid b ON b.AuctionId = a.Id
+				LEFT JOIN User bu ON bu.Id = b.UserId
+				WHERE EXISTS (
+					SELECT 1 FROM Bid ub 
+					WHERE ub.AuctionId = a.Id AND ub.UserId = @userId
+				)
+			ORDER BY a.EndDate ASC;
+			""";
+
+		Dictionary<int, Auction> auctionDict = [];
+		HashSet<int> seenBids = [];
+
+		db.Query<Auction, LightUser, Category, BidEntry, LightUser, Auction>(
+			query,
+			(auction, seller, category, bid, bidder) =>
+			{
+				if (!auctionDict.TryGetValue(auction.Id, out var currentAuction))
+				{
+					currentAuction = auction;
+					currentAuction.SellerId = seller.Id;
+					currentAuction.Seller = seller;
+					currentAuction.StatusId = auction.StatusId;
+					currentAuction.CategoryId = category.Id;
+					currentAuction.Category = category.Name;
+					auctionDict.Add(currentAuction.Id, currentAuction);
+				}
+
+				if (bid is not null && seenBids.Add(bid.Id))
+				{
+					bid.Bidder = bidder;
+					currentAuction.Bids.Add(bid);
+				}
+
+				return currentAuction;
+			},
+			new { userId },
+			splitOn: "Id"
+		);
+
+		return [.. auctionDict.Values.Select(a => new LightAuction(
+			a.Id,
+			a.Name,
+			a.Category ?? "Uncategorized",
+			a.Status,
+			a.Seller?.Username ?? "[Unknown]",
+			a.StartBid,
+			a.HighestBid?.Amount,
+			a.BuyoutPrice,
+			a.EndDate
+		))];
+	}
+
+	public LightAuction[] GetAuctionsBySeller(int userId)
+	{
+		using var db = _database.CreateConnection();
+
+		const string query = """
+			SELECT a.*, su.*, c.*, b.*, bu.*
+			FROM Auction a
+			JOIN User su ON su.Id = a.SellerId
+			JOIN Category c ON c.Id = a.CategoryId
+			LEFT JOIN Bid b ON b.AuctionId = a.Id
+			LEFT JOIN User bu ON bu.Id = b.UserId
+			WHERE a.SellerId = @userId
+			ORDER BY a.EndDate ASC;
+		""";
+
+		Dictionary<int, Auction> auctionDict = [];
+		HashSet<int> seenBids = [];
+
+		db.Query<Auction, LightUser, Category, BidEntry, LightUser, Auction>(
+			query,
+			(auction, seller, category, bid, bidder) =>
+			{
+				if (!auctionDict.TryGetValue(auction.Id, out var currentAuction))
+				{
+					currentAuction = auction;
+					currentAuction.SellerId = seller.Id;
+					currentAuction.Seller = seller;
+					currentAuction.StatusId = auction.StatusId;
+					currentAuction.CategoryId = category.Id;
+					currentAuction.Category = category.Name;
+					auctionDict.Add(currentAuction.Id, currentAuction);
+				}
+
+				if (bid is not null && seenBids.Add(bid.Id))
+				{
+					bid.Bidder = bidder;
+					currentAuction.Bids.Add(bid);
+				}
+
+				return currentAuction;
+			},
+			new { userId },
+			splitOn: "Id"
+		);
+
+		return [.. auctionDict.Values.Select(a => new LightAuction(
+			a.Id,
+			a.Name,
+			a.Category ?? "Uncategorized",
+			a.Status,
+			a.Seller?.Username ?? "[Unknown]",
+			a.StartBid,
+			a.HighestBid?.Amount,
+			a.BuyoutPrice,
+			a.EndDate
+		))];
+	}
 }
