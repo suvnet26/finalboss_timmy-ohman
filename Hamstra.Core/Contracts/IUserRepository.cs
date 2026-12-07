@@ -14,7 +14,7 @@ public interface IUserRepository
 	/// Adds a user to the repository and returns their ID.
 	/// </summary>
 	/// <returns>The ID of the newly added user. Defaults to <c>-1</c> on fail. </returns>
-	Response<int> RegisterUser(User user);
+	Response<int> AddUser(User user);
 
 
 	// TODO: Add more business layer endpoints here later

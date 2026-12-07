@@ -33,7 +33,7 @@ internal class SqlUserRepository(SqlDBConnector _database) : IUserRepository
 		return db.QuerySingleOrDefault<User>("SELECT * FROM User WHERE Username = @username;", new { username });
 	}
 
-	public Response<int> RegisterUser(User user)
+	public Response<int> AddUser(User user)
 	{
 		using var db = _database.CreateConnection();
 
