@@ -63,7 +63,7 @@ public class UserService(IUserRepository userRepo) : IUserService
 	public User? GetById(int id, bool includeRemoved = false)
 	{
 		var user = _userRepo.GetById(id);
-		return IsVisible(_userRepo.GetById(id), includeRemoved) ? user : null;
+		return IsVisible(user, includeRemoved) ? user : null;
 	}
 
 	public User? GetByUsername(string username, bool includeRemoved = false)
