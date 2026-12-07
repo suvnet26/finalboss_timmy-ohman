@@ -34,14 +34,6 @@ INSERT INTO Category (Id, ParentId, Name) VALUES
 (11, 4,   'Bicycles'),
 (12, 4,   'Car Accessories');
 
--- Auction Statuses
-INSERT INTO AuctionStatus (Id, Name) VALUES
-(1, 'Draft'),
-(2, 'Active'),
-(3, 'Ended'),
-(4, 'Sold'),
-(5, 'Cancelled');
-
 -- Auctions (Mix of Sold, Active, Ended/Unsold, Ended/Unpaid, Draft, Cancelled)
 INSERT INTO Auction (Id, SellerId, StatusId, CategoryId, Name, Description, StartBid, BuyoutPrice, StartDate, EndDate, CreatedAt, UpdatedAt) VALUES
 (1,  1, 4, 5,  'ThinkPad X1 Carbon Gen 11',       '32GB RAM, 1TB NVMe SSD, i7-1365U. Mint condition with original charger.',                  6500.00, 11000.00, '2026-11-01 10:00:00', '2026-11-10 20:00:00', '2026-10-31 18:00:00', '2026-11-10 20:01:00'),
