@@ -1,7 +1,7 @@
 namespace Hamstra.Core.Models;
 
 public record LightUser(
-	string Id,
+	int Id,
 	string Username,
 	string FirstName,
 	string LastName)
