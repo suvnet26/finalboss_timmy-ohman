@@ -3,18 +3,17 @@
 
 -- Users (1-7 active, 8 currently barred, 9 previously barred, 10 soft-deleted)
 -- TODO: Replace all password hashes with a real hash so that we can actually login to the accounts...
-INSERT INTO User (Id, Username, PasswordHash, FirstName, LastName, Address, SSN, CreatedAt, UpdatedAt, RemovedAt) VALUES
-(1,  'erik_lind',    '$2b$12$KIXQ1a2b3c4d5e6f7g8h9uJ8K9L0M1N2O3P4Q5R6S7T8U9V0W1X2Y', 'Erik',    'Lindqvist',  'Storgatan 14, 503 32 Boras',      '198804121234', '2025-01-10 09:15:00', '2026-11-01 12:00:00', NULL),
-(2,  'sara_berg',    '$2b$12$A1B2C3D4E5F6G7H8I9J0KuL1M2N3O4P5Q6R7S8T9U0V1W2X3Y4Z5A', 'Sara',    'Bergstrom',  'Kungsgatan 42, 411 19 Goteborg',  '199209234567', '2025-02-14 14:30:00', '2026-10-15 16:45:00', NULL),
-(3,  'johan_ek',     '$2b$12$B2C3D4E5F6G7H8I9J0K1LuM2N3O4P5Q6R7S8T9U0V1W2X3Y4Z5A6B', 'Johan',   'Ekman',      'Vasagatan 8, 111 20 Stockholm',   '198107058912', '2025-03-01 11:00:00', '2026-09-20 08:20:00', NULL),
-(4,  'maja_holm',    '$2b$12$C3D4E5F6G7H8I9J0K1L2MuN3O4P5Q6R7S8T9U0V1W2X3Y4Z5A6B7C', 'Maja',    'Holm',       'Sodra Forstadsgatan 22, Malmo',   '199511183456', '2025-04-22 18:10:00', '2026-11-18 19:05:00', NULL),
-(5,  'oskar_ny',     '$2b$12$D4E5F6G7H8I9J0K1L2M3NuO4P5Q6R7S8T9U0V1W2X3Y4Z5A6B7C8D', 'Oskar',   'Nystrom',    'Drottninggatan 5, 753 10 Uppsala','199002287654', '2025-05-30 07:45:00', '2026-11-25 10:30:00', NULL),
-(6,  'linnea_s',     '$2b$12$E5F6G7H8I9J0K1L2M3N4OuP5Q6R7S8T9U0V1W2X3Y4Z5A6B7C8D9E', 'Linnea',  'Soderberg',  'Nygatan 31, 582 19 Linkoping',    '199706142345', '2025-07-11 13:20:00', '2026-11-28 14:15:00', NULL),
-(7,  'viktor_a',     '$2b$12$F6G7H8I9J0K1L2M3N4O5PuQ6R7S8T9U0V1W2X3Y4Z5A6B7C8D9E0F', 'Viktor',  'Andersson',  'Hamngatan 9, 252 24 Helsingborg', '198412036789', '2025-08-19 16:00:00', '2026-11-10 09:50:00', NULL),
-(8,  'marcus_flaky', '$2b$12$G7H8I9J0K1L2M3N4O5P6QuR7S8T9U0V1W2X3Y4Z5A6B7C8D9E0F1G', 'Marcus',  'Falk',       'Industrivagen 3, 602 23 Norrkoping','199303159876','2025-09-05 20:00:00', '2026-11-22 11:00:00', NULL),
-(9,  'astrid_k',     '$2b$12$H8I9J0K1L2M3N4O5P6Q7RuS8T9U0V1W2X3Y4Z5A6B7C8D9E0F1G2H', 'Astrid',  'Karlsson',   'Torggatan 17, 903 26 Umea',       '198908275432', '2025-10-12 10:30:00', '2026-08-01 15:00:00', NULL),
-(10, NULL,  NULL, 'REMOVED', 'USER',       '',                             NULL,           '2025-01-05 08:00:00', '2026-06-15 12:00:00', '2026-06-15 12:00:00');
-
+INSERT INTO User (Id, Username, PasswordHash, FirstName, LastName, Address, Email, SSN, CreatedAt, UpdatedAt, RemovedAt) VALUES
+(1,  'erik_lind',    '$2b$12$KIXQ1a2b3c4d5e6f7g8h9uJ8K9L0M1N2O3P4Q5R6S7T8U9V0W1X2Y', 'Erik',    'Lindqvist', 'Storgatan 14, 503 32 Boras',          'erik_lindqvist88@e.mail',    '198804121234', '2025-01-10 09:15:00', '2026-11-01 12:00:00', NULL),
+(2,  'sara_berg',    '$2b$12$A1B2C3D4E5F6G7H8I9J0KuL1M2N3O4P5Q6R7S8T9U0V1W2X3Y4Z5A', 'Sara',    'Bergstrom', 'Kungsgatan 42, 411 19 Goteborg',      'sara_bergstrom92@e.mail',    '199209234567', '2025-02-14 14:30:00', '2026-10-15 16:45:00', NULL),
+(3,  'johan_ek',     '$2b$12$B2C3D4E5F6G7H8I9J0K1LuM2N3O4P5Q6R7S8T9U0V1W2X3Y4Z5A6B', 'Johan',   'Ekman',     'Vasagatan 8, 111 20 Stockholm',       'johan_ekman81@e.mail',       '198107058912', '2025-03-01 11:00:00', '2026-09-20 08:20:00', NULL),
+(4,  'maja_holm',    '$2b$12$C3D4E5F6G7H8I9J0K1L2MuN3O4P5Q6R7S8T9U0V1W2X3Y4Z5A6B7C', 'Maja',    'Holm',      'Sodra Forstadsgatan 22, Malmo',       'maja_holm95@e.mail',         '199511183456', '2025-04-22 18:10:00', '2026-11-18 19:05:00', NULL),
+(5,  'oskar_ny',     '$2b$12$D4E5F6G7H8I9J0K1L2M3NuO4P5Q6R7S8T9U0V1W2X3Y4Z5A6B7C8D', 'Oskar',   'Nystrom',   'Drottninggatan 5, 753 10 Uppsala',    'oskar_nystrom90@e.mail',     '199002287654', '2025-05-30 07:45:00', '2026-11-25 10:30:00', NULL),
+(6,  'linnea_s',     '$2b$12$E5F6G7H8I9J0K1L2M3N4OuP5Q6R7S8T9U0V1W2X3Y4Z5A6B7C8D9E', 'Linnea',  'Soderberg', 'Nygatan 31, 582 19 Linkoping',        'linnea_soderberg97@e.mail',  '199706142345', '2025-07-11 13:20:00', '2026-11-28 14:15:00', NULL),
+(7,  'viktor_a',     '$2b$12$F6G7H8I9J0K1L2M3N4O5PuQ6R7S8T9U0V1W2X3Y4Z5A6B7C8D9E0F', 'Viktor',  'Andersson', 'Hamngatan 9, 252 24 Helsingborg',     'viktor_andersson84@e.mail',  '198412036789', '2025-08-19 16:00:00', '2026-11-10 09:50:00', NULL),
+(8,  'marcus_flaky', '$2b$12$G7H8I9J0K1L2M3N4O5P6QuR7S8T9U0V1W2X3Y4Z5A6B7C8D9E0F1G', 'Marcus',  'Falk',      'Industrivagen 3, 602 23 Norrkoping',  'marcus_falk93@e.mail',       '199303159876', '2025-09-05 20:00:00', '2026-11-22 11:00:00', NULL),
+(9,  'astrid_k',     '$2b$12$H8I9J0K1L2M3N4O5P6Q7RuS8T9U0V1W2X3Y4Z5A6B7C8D9E0F1G2H', 'Astrid',  'Karlsson',  'Torggatan 17, 903 26 Umea',           'astrid_karlsson89@e.mail',   '198908275432', '2025-10-12 10:30:00', '2026-08-01 15:00:00', NULL),
+(10, NULL,           NULL,                                                          'REMOVED', 'USER',      '',                                    NULL,                         NULL,           '2025-01-05 08:00:00', '2026-06-15 12:00:00', '2026-06-15 12:00:00');
 -- Barred Users (User 8 is actively barred; User 9 served a temporary ban)
 INSERT INTO BarredUser (Id, UserId, Reason, CreatedAt, RemovedAt) VALUES
 (1, 9, 'Repeatedly posted off-platform contact details in auction descriptions.', '2026-04-01 10:00:00', '2026-05-01 10:00:00'),

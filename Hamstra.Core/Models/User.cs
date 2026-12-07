@@ -3,11 +3,12 @@ namespace Hamstra.Core.Models;
 public class User : IAuditable, IRemoveable
 {
 	public int Id { get; set; }
-	public string? Username { get; set; } = string.Empty;
-	public string? PasswordHash { get; set; } = string.Empty;
+	public string? Username { get; set; } = null;
+	public string? PasswordHash { get; set; } = null;
 	public string FirstName { get; set; } = string.Empty;
 	public string LastName { get; set; } = string.Empty;
 	public string FullName => $"{FirstName} {LastName}";
+	public string Email { get; set; } = string.Empty;
 	public string Address { get; set; } = string.Empty;
 	public string? SSN { get; set; } = null;
 
@@ -20,8 +21,6 @@ public class User : IAuditable, IRemoveable
 	public User AsRemoved() => new()
 	{
 		Id = Id,
-		Username = null,
-		PasswordHash = null,
 		FirstName = "REMOVED",
 		LastName = "USER",
 		CreatedAt = CreatedAt,

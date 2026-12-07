@@ -19,13 +19,17 @@ CREATE TABLE User (
   FirstName    VARCHAR(64) NOT NULL,
   LastName     VARCHAR(64) NOT NULL,
   Address      VARCHAR(255) NOT NULL,
+  Email        VARCHAR(255) NULL,
   SSN          CHAR(12) NULL,
   CreatedAt    DATETIME NOT NULL,
   UpdatedAt    DATETIME NOT NULL,
   RemovedAt    DATETIME NULL,
   PRIMARY KEY (Id),
   CONSTRAINT UQ_User_Username UNIQUE (Username),
-  CONSTRAINT UQ_User_SSN UNIQUE (SSN)
+  CONSTRAINT UQ_User_Email UNIQUE (Email),
+  CONSTRAINT UQ_User_SSN UNIQUE (SSN),
+  INDEX IX_User_Username (Username),
+  INDEX IX_User_Email (Email)
 );
 
 CREATE TABLE BarredUser (
