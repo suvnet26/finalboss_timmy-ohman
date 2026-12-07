@@ -119,9 +119,40 @@ public class SqlAuctionRepository(SqlDBConnector _database) : IAuctionRepository
 		return currentAuction;
 	}
 
-	public Response<int> CreateAuction(CreateAuctionRequest request)
+	public Response<int> AddAuction(Auction request)
 	{
-		throw new NotImplementedException();
+		using var db = _database.CreateConnection();
+
+		const string sql = """
+			INSERT INTO Auction (SellerId, StatusId, CategoryId, Name, Description, StartBid, BuyoutPrice, StartDate, EndDate, CreatedAt, UpdatedAt)
+			VALUES (@SellerId, @StatusId, @CategoryId, @Name, @Description, @StartBid, @BuyoutPrice, @StartDate, @EndDate, @CreatedAt, @UpdatedAt)
+			RETURNING Id;
+		""";
+
+		try
+		{
+			var now = DateTime.UtcNow;
+			int id = db.ExecuteScalar<int>(sql, new
+			{
+				request.SellerId,
+				request.StatusId,
+				request.CategoryId,
+				request.Name,
+				request.Description,
+				request.StartBid,
+				request.BuyoutPrice,
+				request.StartDate,
+				request.EndDate,
+				CreatedAt = now,
+				UpdatedAt = now
+			});
+
+			return new(ResponseStatus.Success, id);
+		}
+		catch (Exception ex)
+		{
+			return new(ResponseStatus.Error, -1, ex.Message);
+		}
 	}
 
 	public Response EndAuction(int id)

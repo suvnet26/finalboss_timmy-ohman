@@ -16,5 +16,5 @@ public interface IAuctionRepository
 	/// Adds an auction to the repository and returns its Id.
 	/// </summary>
 	/// <returns>The ID of the newly created auction. Defaults to <c>-1</c> on fail.</returns>
-	public Response<int> CreateAuction(CreateAuctionRequest request);
+	public Response<int> AddAuction(Auction request);
 }
