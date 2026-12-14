@@ -22,6 +22,34 @@ Database = EEE
 Note that this is originally a school project, and that no server will be provided for testing.  
 Though a full set of queries to create your own server with test data exists under the `SQL` directory.
 
+## Code review (SE)
+
+- Vad var den viktigaste feedbacken du fick?
+
+Koma ihåg att kontrollera koden riktigt efter copy-paste. Många kvarlevor från tester och kodflytt.
+
+Fixa edge case där en borttagen användares bud kan påverka aktiva aktioner (lägga bud, ta bort konto).
+
+> Jag vet inte riktigt vad jag ska säga, för jag förstår ju allt som händer.
+> \- Markus
+
+- Vad såg du i den andras kod som du vill ta med dig?
+
+Bra menyflöde, god variation av concerns.  
+Skriver ibland medvetet kod som inte följer SOC, men resonerar kring det istället för att tvinga sig själv skriva 10000 olika abstraktionsfiler. Moget sätt att se på koden.
+
+- Vad var svårt med att granska någon annans kod?
+
+Att vara respektfull och inte låta sina egna preferenser påverka sitt tycke om vad som är fungerande kod. Att sätta sig in i vad den andre personen vill ådstakomma med sin kod innan man bildar uppfattningar.
+
+- Vad skulle du ändra först i ditt eget projekt, och varför?
+
+Jag skulle nedabstrahera projektet en del för att göra det snabbare och lättare att jobba i. Tyvärr räcker inte tiden till för det, men det hade varit smart / roligt att byta ut komplexitet för hastighet.
+
+- Vad har varit svårast med projektet och vad har du lärt dig?
+
+Det har varit svårt att "hålla tillbaka". Att säga till sig själv "jag vet att detta inte är konvention, men det är okej.". Jag har svårt att säga nej till mig själv.
+
 ## Notes to self
 
 **IMPORTANT**  
