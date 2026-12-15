@@ -18,7 +18,7 @@ static class SceneRepository
 	public static SBrowseAuctions BrowseAuctions { get; private set; } = null!;
 	public static SCreateAuction CreateAuction { get; private set; } = null!;
 
-	public static void Initialize(IUserService userService, IAuctionService auctionService)
+	public static void Initialize(IUserService userService, IAuctionService auctionService, IBidService bidService)
 	{
 		Main = new SMain();
 		Login = new SLogin(userService);
@@ -31,7 +31,7 @@ static class SceneRepository
 		CreatedAuctions = new SCreatedAuctions(auctionService);
 		ParticipatedAuctions = new SParticipatedAuctions(auctionService);
 		Auctions = new SAuctions(auctionService);
-		BrowseAuctions = new SBrowseAuctions(auctionService);
+		BrowseAuctions = new SBrowseAuctions(auctionService, bidService);
 		CreateAuction = new SCreateAuction(auctionService);
 	}
 }

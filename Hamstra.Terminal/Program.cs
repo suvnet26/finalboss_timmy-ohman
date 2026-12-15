@@ -26,7 +26,10 @@ class Program
 		SqlAuctionRepository auctionRepository = new(connector);
 		AuctionService auctionService = new(auctionRepository);
 
-		SceneRepository.Initialize(userService, auctionService);
+		SqlBidRepository bidRepository = new(connector);
+		BidService bidService = new(bidRepository);
+
+		SceneRepository.Initialize(userService, auctionService, bidService);
 
 		Console.Clear();
 		SceneManager sm = new();

@@ -1,11 +1,12 @@
 using Hamstra.Core.Contracts;
 using Hamstra.Core.Models;
+using Hamstra.Core.Results;
 using Hamstra.Terminal.Shared;
 using RiverScenes;
 
 namespace Hamstra.Terminal.Scenes;
 
-class SBrowseAuctions(IAuctionService _auctions) : IScene
+class SBrowseAuctions(IAuctionService _auctions, IBidService _bids) : IScene
 {
 	public void Enter()
 	{
@@ -47,40 +48,104 @@ class SBrowseAuctions(IAuctionService _auctions) : IScene
 
 	void InspectAuction(int id)
 	{
-		Console.Clear();
-		Console.WriteLine($"=====~* AUCTION #{id} *~=====\n");
-
-		var auction = _auctions.GetById(id);
-		if (auction is null)
+		while (true)
 		{
-			Console.WriteLine($"Auction #{id} not found.");
-			Console.WriteLine("\nPress any key to return...");
-			Console.ReadKey(intercept: true);
+			Console.Clear();
+			Console.WriteLine($"=====~* AUCTION #{id} *~=====");
+			Console.WriteLine(GlobalState.BrowsingAs);
+			Console.WriteLine();
+
+			var auction = _auctions.GetById(id);
+			if (auction is null)
+			{
+				Console.WriteLine($"Auction #{id} not found.");
+				Pause();
+				return;
+			}
+
+			Console.WriteLine($"Item:          {auction.Name}");
+			Console.WriteLine($"Status:        {auction.Status}");
+			Console.WriteLine($"Category:      {auction.Category ?? "None"}");
+			Console.WriteLine($"Seller:        {(auction.Seller is not null ? $"@{auction.Seller.Username}" : $"User #{auction.SellerId}")}");
+			Console.WriteLine($"Starting Bid:  {FormatSek(auction.StartBid)}");
+			Console.WriteLine($"Buyout Price:  {(auction.BuyoutPrice.HasValue ? FormatSek(auction.BuyoutPrice.Value) : "None")}");
+			Console.WriteLine($"Ends At:       {auction.EndDate:yyyy-MM-dd HH:mm}");
+			Console.WriteLine($"\nDescription:\n{auction.Description}\n");
+
+			Console.WriteLine("--- Bid History ---");
+			if (!auction.HasBids)
+			{
+				Console.WriteLine("No bids placed yet.");
+			}
+			else
+			{
+				Console.WriteLine($"Highest Bid:   {FormatSek(auction.HighestBid?.Amount ?? 0)} (by @{auction.HighestBid?.Bidder?.Username})");
+				Console.WriteLine($"Total Bids:    {auction.Bids.Count}");
+			}
+
+			Console.WriteLine("\n-----------------------");
+
+			bool canBid = GlobalState.CurrentUser is { } user
+				&& auction.Status == AuctionStatus.Active
+				&& auction.SellerId != user.Id;
+
+			if (canBid)
+				Console.WriteLine("[B] Place bid   [Esc] Back to listings");
+			else
+				Console.WriteLine("[Esc] Back to listings");
+
+			var key = Console.ReadKey(intercept: true).Key;
+
+			if (key == ConsoleKey.Escape)
+				return;
+
+			if (key == ConsoleKey.B && canBid)
+				PlaceBidFlow(auction);
+		}
+	}
+
+	void PlaceBidFlow(Auction auction)
+	{
+		if (GlobalState.CurrentUser is not { } currentUser)
+			return;
+
+		decimal currentHighest = auction.HighestBid?.Amount ?? auction.StartBid;
+		Console.WriteLine($"\nCurrent minimum to beat: {FormatSek(currentHighest)}");
+
+		if (auction.BuyoutPrice.HasValue)
+			Console.WriteLine($"Buyout price:            {FormatSek(auction.BuyoutPrice.Value)}");
+
+		Console.Write("Enter bid amount (or /a to abort): ");
+		string? input = Console.ReadLine()?.Trim();
+
+		if (string.IsNullOrWhiteSpace(input) || input == "/a")
+			return;
+
+		if (!decimal.TryParse(input, out decimal amount) || amount <= 0)
+		{
+			Console.WriteLine("Invalid amount.");
+			Pause();
 			return;
 		}
 
-		Console.WriteLine($"Item:          {auction.Name}");
-		Console.WriteLine($"Status:        {auction.Status}");
-		Console.WriteLine($"Category:      {auction.Category ?? "None"}");
-		Console.WriteLine($"Seller:        {(auction.Seller is not null ? $"@{auction.Seller.Username}" : $"User #{auction.SellerId}")}");
-		Console.WriteLine($"Starting Bid:  {FormatSek(auction.StartBid)}");
-		Console.WriteLine($"Buyout Price:  {(auction.BuyoutPrice.HasValue ? FormatSek(auction.BuyoutPrice.Value) : "None")}");
-		Console.WriteLine($"Ends At:       {auction.EndDate:yyyy-MM-dd HH:mm}");
-		Console.WriteLine($"\nDescription:\n{auction.Description}\n");
+		// Map User -> LightUser
+		var bidder = new LightUser() { Id = currentUser.Id, Username = currentUser.Username ?? "USER NOT FOUND" };
+		var request = new AddBidRequest(
+			auctionId: auction.Id,
+			amount: amount,
+			bidder: bidder,
+			createdAt: DateTime.UtcNow
+		);
 
-		Console.WriteLine("--- Bid History ---");
-		if (!auction.HasBids)
-		{
-			Console.WriteLine("No bids placed yet.");
-		}
+		var response = _bids.AddBid(request);
+
+		Console.WriteLine();
+		if (response.Status == ResponseStatus.Success)
+			Console.WriteLine($"Bid of {FormatSek(amount)} placed successfully!");
 		else
-		{
-			Console.WriteLine($"Highest Bid:   {FormatSek(auction.HighestBid?.Amount ?? 0)} (by @{auction.HighestBid?.Bidder?.Username})");
-			Console.WriteLine($"Total Bids:    {auction.Bids.Count}");
-		}
+			Console.WriteLine($"Could not place bid: {response.Message}");
 
-		Console.WriteLine("\nPress any key to go back to listings...");
-		Console.ReadKey(intercept: true);
+		Pause();
 	}
 
 	static void PrintAuctions(LightAuction[] list)
@@ -110,5 +175,11 @@ class SBrowseAuctions(IAuctionService _auctions) : IScene
 	{
 		if (string.IsNullOrEmpty(value)) return "-";
 		return value.Length <= maxLen ? value : string.Concat(value.AsSpan(0, maxLen - 2), "..");
+	}
+
+	static void Pause()
+	{
+		Console.WriteLine("\nPress any key to continue...");
+		Console.ReadKey(intercept: true);
 	}
 }
