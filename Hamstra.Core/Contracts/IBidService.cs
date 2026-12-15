@@ -7,5 +7,5 @@ public interface IBidService
 {
 	Bid[] GetAllByAuction(int id);
 
-	public Response<Bid?> AddBid(Bid bid);
+	public Response<Bid?> AddBid(AddBidRequest bid);
 }
