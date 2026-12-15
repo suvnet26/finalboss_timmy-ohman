@@ -24,8 +24,23 @@ public class SqlBidRepository(SqlDBConnector _database) : IBidRepository
 
 	public Response<int> AddBid(Bid bid)
 	{
-		throw new NotImplementedException();
+		using var db = _database.CreateConnection();
+
+		const string sql = """
+			INSERT INTO Bid (AuctionId, UserId, Amount, CreatedAt)
+			VALUES (@AuctionId, @UserId, @Amount, @CreatedAt)
+			RETURNING Id;
+		""";
+
+		try
+		{
+			bid.CreatedAt = DateTime.UtcNow;
+			int id = db.ExecuteScalar<int>(sql, bid);
+			return new(ResponseStatus.Success, id);
+		}
+		catch (Exception e)
+		{
+			return new(ResponseStatus.Error, -1, e.Message);
+		}
 	}
-
-
 }
