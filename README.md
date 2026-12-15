@@ -22,6 +22,16 @@ Database = EEE
 Note that this is originally a school project, and that no server will be provided for testing.  
 Though a full set of queries to create your own server with test data exists under the `SQL` directory.
 
+## Why is the code so unprotected?
+
+My main focus has been on separation of concerns, DRY and the overarching archietecture of the project.  
+In order to fully focus on this and make actual progress in my learning, I opted for 2 shortcuts:
+
+- Use AI for the entire frontend part of the application (menus)
+- Make no actual validation before the structure is "done"
+
+Where validation WOULD fit, I have left explicit and detailed comments on how I would've tackled those issues.
+
 ## Code review (SE)
 
 - Vad var den viktigaste feedbacken du fick?
