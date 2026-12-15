@@ -80,6 +80,11 @@ public class SqlAuctionRepository(SqlDBConnector _database) : IAuctionRepository
 	{
 		using var db = _database.CreateConnection();
 
+		// NOTE TO SELF: 
+		//		The orderby for the bid amount is because we want bids to be in decending order
+		// 		when we apply them to the auction as C# objects. 
+		// 		(We're ordering the C# list implicitly by ordering the response)
+
 		const string query = """
             SELECT a.*, u.*, c.*, b.*, bu.*
             FROM Auction a
