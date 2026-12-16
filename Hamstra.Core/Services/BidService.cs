@@ -8,6 +8,7 @@ namespace Hamstra.Core.Services;
 public class BidService(IBidRepository bidRepo, IAuctionRepository auctionRepo) : IBidService
 {
 	readonly IBidRepository _bidRepo = bidRepo;
+	readonly IAuctionRepository _auctionRepo = auctionRepo;
 
 	public Response<Bid?> AddBid(AddBidRequest request)
 	{
@@ -15,7 +16,7 @@ public class BidService(IBidRepository bidRepo, IAuctionRepository auctionRepo) 
 		if (!BidValidator.BidRequestIsValid(request))
 			return new(ResponseStatus.Failed, null, "Bid request is invalid.");
 
-		var auction = auctionRepo.GetById(request.AuctionId);
+		var auction = _auctionRepo.GetById(request.AuctionId);
 
 		if (auction is null)
 			return new(ResponseStatus.Failed, null, "The auction for this bid request does not exist.");
@@ -47,7 +48,7 @@ public class BidService(IBidRepository bidRepo, IAuctionRepository auctionRepo) 
 		if (auction.BuyoutPrice is not null && request.Amount >= auction.BuyoutPrice)
 		{
 			bid.Amount = (decimal)auction.BuyoutPrice;
-			auctionRepo.EndAuction(auction.Id, isSold: true);
+			_auctionRepo.EndAuction(auction.Id, isSold: true);
 		}
 
 		var repoResponse = _bidRepo.AddBid(bid);
