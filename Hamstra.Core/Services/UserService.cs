@@ -1,6 +1,7 @@
 using Hamstra.Core.Contracts;
 using Hamstra.Core.Models;
 using Hamstra.Core.Results;
+using Hamstra.Core.Validators;
 using Crypt = BCrypt.Net.BCrypt;
 
 namespace Hamstra.Core.Services;
@@ -17,11 +18,17 @@ public class UserService(IUserRepository userRepo) : IUserService
 
 	public Response<User?> RegisterUser(RegisterUserRequest request)
 	{
-		// TODO: Validate all fields
-		// Is username free? Is it long enough? 
-		// Is password safe enough? 
-		// Should probably do that through a Validator Object.
-		// We will have to DI the crap out of this class...
+		// TODO: Move this to UI / middle layer
+		if (!UserValidator.UserNameIsValid(request.Username) || !UserValidator.EmailIsValid(request.Email) || !UserValidator.PasswordIsValid(request.Password))
+			return new(ResponseStatus.Failed, null, "Not a valid user request.");
+
+		if (_userRepo.GetByUsername(request.Username) is not null)
+			return new(ResponseStatus.Failed, null, "Username already exists.");
+
+		if (_userRepo.GetByEmail(request.Email) is not null)
+			return new(ResponseStatus.Failed, null, "Email is already registered.");
+
+		// NOTE
 		// Super interesting idea that I found: Make a generic validator that takes in a thing, then validates that thing.
 		// That way each validation class is literally just 1 validation and we send a collection of them as an argument to the class.
 		// Might be bloaty, but I want to try it when it's time for that.
