@@ -27,7 +27,7 @@ class Program
 		AuctionService auctionService = new(auctionRepository);
 
 		SqlBidRepository bidRepository = new(connector);
-		BidService bidService = new(bidRepository);
+		BidService bidService = new(bidRepository, auctionRepository);
 
 		SceneRepository.Initialize(userService, auctionService, bidService);
 

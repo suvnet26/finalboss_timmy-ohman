@@ -1,22 +1,36 @@
 using Hamstra.Core.Contracts;
 using Hamstra.Core.Models;
 using Hamstra.Core.Results;
+using Hamstra.Core.Validators;
 
 namespace Hamstra.Core.Services;
 
-public class BidService(IBidRepository bidRepo) : IBidService
+public class BidService(IBidRepository bidRepo, IAuctionRepository auctionRepo) : IBidService
 {
 	readonly IBidRepository _bidRepo = bidRepo;
 
 	public Response<Bid?> AddBid(AddBidRequest request)
 	{
-		// TODO: Validate
-		// Amount > 0 and > minimumbid
-		// Auction exist (need auction repo)
-		// Auction status is active
-		// Auction end date is not passed
-		// Auction seller is not bid user
-		// Highest bidder is not bid user - Why would we want to raise the price against ourselves?
+		// TODO: Move this to UI / middle layer
+		if (!BidValidator.BidRequestIsValid(request))
+			return new(ResponseStatus.Failed, null, "Bid request is invalid.");
+
+		var auction = auctionRepo.GetById(request.AuctionId);
+
+		if (auction is null)
+			return new(ResponseStatus.Failed, null, "The auction for this bid request does not exist.");
+
+		if (auction.Status != AuctionStatus.Active)
+			return new(ResponseStatus.Failed, null, "The selected auction does not accept bids.");
+
+		if (auction.Seller?.Id == request.Bidder.Id)
+			return new(ResponseStatus.Failed, null, "A user may not bid on their own auction.");
+
+		if (auction.HighestBid?.Bidder?.Id == request.Bidder.Id)
+			return new(ResponseStatus.Failed, null, "Users may not outbid themselves.");
+
+		if (request.Amount <= auction.HighestBid?.Amount)
+			return new(ResponseStatus.Failed, null, "The bid must be higher than the current highest bid.");
 
 		// TODO: Capture old highest bidder and send them a notification that they got outbidded.
 
