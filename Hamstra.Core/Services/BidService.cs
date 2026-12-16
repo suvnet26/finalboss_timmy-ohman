@@ -30,9 +30,11 @@ public class BidService(IBidRepository bidRepo, IAuctionRepository auctionRepo) 
 		if (auction.HighestBid?.Bidder?.Id == request.Bidder.Id)
 			return new(ResponseStatus.Failed, null, "Users may not outbid themselves.");
 
-		var minbid = auction.HighestBid != null ? auction.HighestBid.Amount : auction.StartBid;
-		if (request.Amount <= minbid)
-			return new(ResponseStatus.Failed, null, "The bid must be higher than the current highest bid or startbid.");
+		if (request.Amount < auction.StartBid)
+			return new(ResponseStatus.Failed, null, "The bid must be higher than or equals the start bid.");
+
+		if (request.Amount <= auction.HighestBid?.Amount)
+			return new(ResponseStatus.Failed, null, "The bid must be higher than the current highest bid.");
 
 		// TODO: Capture old highest bidder and send them a notification that they got outbidded.
 
