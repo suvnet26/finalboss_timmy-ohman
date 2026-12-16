@@ -1,5 +1,6 @@
 using Hamstra.Core.Contracts;
 using Hamstra.Core.Results;
+using Hamstra.Core.Validators;
 using Hamstra.Terminal.Shared;
 using RiverScenes;
 
@@ -63,26 +64,30 @@ class SSettings(IUserService _users) : IScene
 		string currentPassword = ReadMaskedPassword();
 		if (currentPassword == "/a") return;
 
-		Console.Write("New password: ");
-		string newPassword = ReadMaskedPassword();
-		if (newPassword == "/a") return;
-
-		if (string.IsNullOrWhiteSpace(newPassword))
+		string newPassword;
+		while (true)
 		{
-			Console.WriteLine("\nNew password cannot be empty.");
-			Pause();
-			return;
-		}
+			Console.Write("New password: ");
+			newPassword = ReadMaskedPassword();
+			if (newPassword == "/a") return;
 
-		Console.Write("Confirm new password: ");
-		string confirmPassword = ReadMaskedPassword();
-		if (confirmPassword == "/a") return;
+			if (!UserValidator.PasswordIsValid(newPassword))
+			{
+				Console.WriteLine("Password must be at least 8 characters and cannot start or end with spaces.\n");
+				continue;
+			}
 
-		if (newPassword != confirmPassword)
-		{
-			Console.WriteLine("\nPasswords do not match.");
-			Pause();
-			return;
+			Console.Write("Confirm new password: ");
+			string confirmPassword = ReadMaskedPassword();
+			if (confirmPassword == "/a") return;
+
+			if (newPassword != confirmPassword)
+			{
+				Console.WriteLine("Passwords do not match.\n");
+				continue;
+			}
+
+			break;
 		}
 
 		var response = _users.ChangePassword(currentUser, currentPassword, newPassword);

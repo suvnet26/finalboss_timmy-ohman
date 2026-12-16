@@ -1,6 +1,7 @@
 using Hamstra.Core.Contracts;
 using Hamstra.Core.Models;
 using Hamstra.Core.Results;
+using Hamstra.Core.Validators;
 using Hamstra.Terminal.Shared;
 using RiverScenes;
 
@@ -115,27 +116,38 @@ class SBrowseAuctions(IAuctionService _auctions, IBidService _bids) : IScene
 		if (auction.BuyoutPrice.HasValue)
 			Console.WriteLine($"Buyout price:            {FormatSek(auction.BuyoutPrice.Value)}");
 
-		Console.Write("Enter bid amount (or /a to abort): ");
-		string? input = Console.ReadLine()?.Trim();
-
-		if (string.IsNullOrWhiteSpace(input) || input == "/a")
-			return;
-
-		if (!decimal.TryParse(input, out decimal amount))
-		{
-			Console.WriteLine("Invalid amount.");
-			Pause();
-			return;
-		}
-
-		// Map User -> LightUser
 		var bidder = new LightUser() { Id = currentUser.Id, Username = currentUser.Username ?? "USER NOT FOUND" };
-		var request = new AddBidRequest(
-			auctionId: auction.Id,
-			amount: amount,
-			bidder: bidder,
-			createdAt: DateTime.UtcNow
-		);
+		AddBidRequest request;
+
+		while (true)
+		{
+			Console.Write("Enter bid amount (or /a to abort): ");
+			string? input = Console.ReadLine()?.Trim();
+
+			if (string.IsNullOrWhiteSpace(input) || input == "/a")
+				return;
+
+			if (!decimal.TryParse(input, out decimal amount))
+			{
+				Console.WriteLine("Invalid amount. Please enter a numeric value.\n");
+				continue;
+			}
+
+			request = new AddBidRequest(
+				auctionId: auction.Id,
+				amount: amount,
+				bidder: bidder,
+				createdAt: DateTime.UtcNow
+			);
+
+			if (!BidValidator.BidRequestIsValid(request))
+			{
+				Console.WriteLine("Invalid bid request (amount must be greater than 0).\n");
+				continue;
+			}
+
+			break;
+		}
 
 		var response = _bids.AddBid(request);
 
