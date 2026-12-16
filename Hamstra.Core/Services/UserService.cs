@@ -19,7 +19,7 @@ public class UserService(IUserRepository userRepo) : IUserService
 	public Response<User?> RegisterUser(RegisterUserRequest request)
 	{
 		// TODO: Move this to UI / middle layer
-		if (!UserValidator.UserNameIsValid(request.Username) || !UserValidator.EmailIsValid(request.Email) || !UserValidator.PasswordIsValid(request.Password))
+		if (!UserValidator.UserNameIsValid(request.Username) || !UserValidator.EmailIsValid(request.Email) || !UserValidator.PasswordIsValid(request.Password) || !UserValidator.NameIsValid(request.FirstName) || UserValidator.NameIsValid(request.LastName))
 			return new(ResponseStatus.Failed, null, "Not a valid user request.");
 
 		if (_userRepo.GetByUsername(request.Username) is not null)

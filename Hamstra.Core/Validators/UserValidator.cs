@@ -25,4 +25,9 @@ public static class UserValidator
 	{
 		return !password.StartsWith(' ') && !password.EndsWith(' ') && password.Length >= 8;
 	}
+
+	public static bool NameIsValid(string firstOrLastName)
+	{
+		return !firstOrLastName.StartsWith(' ') && !firstOrLastName.EndsWith(' ') && firstOrLastName.Length > 0;
+	}
 }
