@@ -1,6 +1,6 @@
 using Hamstra.Core.Models;
 
-namespace Hamstra.Core.Services;
+namespace Hamstra.Core.Validators;
 
 public static class BidValidator
 {
