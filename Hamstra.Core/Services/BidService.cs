@@ -43,17 +43,19 @@ public class BidService(IBidRepository bidRepo, IAuctionRepository auctionRepo) 
 			Bidder = request.Bidder
 		};
 
+		// If we have a buyout, we kill the auction when placing the bid (if we hit the buyout limit)
+		if (auction.BuyoutPrice is not null && request.Amount >= auction.BuyoutPrice)
+		{
+			bid.Amount = (decimal)auction.BuyoutPrice;
+			auctionRepo.EndAuction(auction.Id);
+		}
+
 		var repoResponse = _bidRepo.AddBid(bid);
 		if (repoResponse.Status != ResponseStatus.Success)
 			return new(repoResponse.Status, null, repoResponse.Message);
 
 		// Set the real DB-ID for the bid before we send it back.
 		bid.Id = repoResponse.Payload;
-
-		// TODO: Add buyout
-		// If buyout price exist
-		// and If bid is higher or equal to buyout
-		// Close auction and make the bid user the winner.
 
 		return new(ResponseStatus.Success, bid);
 	}
