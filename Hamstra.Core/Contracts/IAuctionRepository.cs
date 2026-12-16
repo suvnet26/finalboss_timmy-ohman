@@ -13,7 +13,7 @@ public interface IAuctionRepository
 	public LightAuction[] GetAuctionsByBidder(int userId);
 	public LightAuction[] GetAuctionsBySeller(int userId);
 
-	public Response EndAuction(int id);
+	public Response EndAuction(int id, bool isSold);
 
 	/// <summary>
 	/// Adds an auction to the repository and returns its Id.

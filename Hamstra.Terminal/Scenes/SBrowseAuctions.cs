@@ -121,7 +121,7 @@ class SBrowseAuctions(IAuctionService _auctions, IBidService _bids) : IScene
 		if (string.IsNullOrWhiteSpace(input) || input == "/a")
 			return;
 
-		if (!decimal.TryParse(input, out decimal amount) || amount <= 0)
+		if (!decimal.TryParse(input, out decimal amount))
 		{
 			Console.WriteLine("Invalid amount.");
 			Pause();
@@ -141,7 +141,7 @@ class SBrowseAuctions(IAuctionService _auctions, IBidService _bids) : IScene
 
 		Console.WriteLine();
 		if (response.Status == ResponseStatus.Success)
-			Console.WriteLine($"Bid of {FormatSek(amount)} placed successfully!");
+			Console.WriteLine($"Placed bid: {response.Message}");
 		else
 			Console.WriteLine($"Could not place bid: {response.Message}");
 

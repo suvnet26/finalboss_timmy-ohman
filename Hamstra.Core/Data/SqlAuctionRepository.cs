@@ -162,9 +162,19 @@ public class SqlAuctionRepository(SqlDBConnector _database) : IAuctionRepository
 		}
 	}
 
-	public Response EndAuction(int id)
+	public Response EndAuction(int id, bool isSold)
 	{
-		throw new NotImplementedException();
+		using var db = _database.CreateConnection();
+
+		const string sql = """
+			UPDATE Auction 
+			SET StatusId = @statusId, EndDate = @endDate
+			WHERE Id = @id;
+		""";
+
+		db.Execute(sql, new { statusId = isSold ? (int)AuctionStatus.Sold : (int)AuctionStatus.Ended, endDate = DateTime.UtcNow, id });
+
+		return new(ResponseStatus.Success, null);
 	}
 
 	public LightAuction[] GetAuctionsByBidder(int userId)

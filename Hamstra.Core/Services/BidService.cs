@@ -47,7 +47,7 @@ public class BidService(IBidRepository bidRepo, IAuctionRepository auctionRepo) 
 		if (auction.BuyoutPrice is not null && request.Amount >= auction.BuyoutPrice)
 		{
 			bid.Amount = (decimal)auction.BuyoutPrice;
-			auctionRepo.EndAuction(auction.Id);
+			auctionRepo.EndAuction(auction.Id, isSold: true);
 		}
 
 		var repoResponse = _bidRepo.AddBid(bid);
@@ -57,7 +57,7 @@ public class BidService(IBidRepository bidRepo, IAuctionRepository auctionRepo) 
 		// Set the real DB-ID for the bid before we send it back.
 		bid.Id = repoResponse.Payload;
 
-		return new(ResponseStatus.Success, bid);
+		return new(ResponseStatus.Success, bid, $"Bid placed with amount {bid.Amount} SEK.");
 	}
 
 	public Bid[] GetAllByAuction(int id)
