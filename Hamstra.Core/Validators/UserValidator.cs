@@ -10,7 +10,7 @@ public static class UserValidator
 		// Kinda wrong since an email could contain a subdomain, but whatever.
 
 		var splitOnAt = email.Split('@');
-		var splitOnDot = splitOnAt.Length == 2 ? splitOnAt[2].Split('.') : [];
+		var splitOnDot = splitOnAt.Length == 2 ? splitOnAt[1].Split('.') : [];
 
 		return splitOnAt.Length == 2 && splitOnDot.Length == 2;
 	}
